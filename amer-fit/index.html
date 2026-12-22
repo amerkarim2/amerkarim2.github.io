@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06120c">
+<title>Amer Fit — تمرين وتغذية | Eng Amer Karim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05100a; --bg2:#081811; --card:#0d2016; --card2:#12291c; --line:#1b3a29;
+  --acc:#25e06a; --acc2:#9df7bd; --acc-d:#0f8f43; --txt:#e9f7ee; --muted:#8aa99a;
+  --warn:#ffb84d; --red:#ff6b6b; --blue:#5ac8fa; --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(37,224,106,.10), transparent 60%),
+    radial-gradient(90% 50% at 0% 10%, rgba(37,224,106,.06), transparent 60%),
+    var(--bg);
+  color:var(--txt); font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:15px; line-height:1.55; min-height:100vh;
+}
+.wrap{max-width:470px;margin:0 auto;padding:0 14px 96px;position:relative}
+a{color:var(--acc);text-decoration:none}
+/* header */
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(5,16,10,.95),rgba(5,16,10,.72));border-bottom:1px solid rgba(27,58,41,.7)}
+.top-in{max-width:470px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(150deg,rgba(37,224,106,.22),rgba(37,224,106,.05));border:1px solid rgba(37,224,106,.35);color:var(--acc)}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-size:17px;letter-spacing:.2px}
+.brand span{font-size:11px;color:var(--muted);letter-spacing:.4px}
+.spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 10px;border-radius:999px;
+  background:rgba(37,224,106,.1);border:1px solid rgba(37,224,106,.28);color:var(--acc2)}
+/* cards */
+.card{background:linear-gradient(160deg,#0f2418,#0a1a12);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card+.card{margin-top:12px}
+.card.tap{cursor:pointer;transition:transform .12s ease,border-color .2s}
+.card.tap:active{transform:scale(.985)}
+h1{font-size:20px;margin:14px 2px 10px;font-weight:800}
+h2{font-size:15px;margin:0 0 8px;font-weight:700}
+h3{font-size:13px;margin:0 0 6px;font-weight:700;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grow{flex:1;min-width:0}
+.ellip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* icon tiles */
+.tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(37,224,106,.1);border:1px solid rgba(37,224,106,.22);color:var(--acc)}
+.tile.sm{width:34px;height:34px;border-radius:11px}
+.tile.mut{background:rgba(138,169,154,.09);border-color:rgba(138,169,154,.2);color:var(--muted)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
+  padding:12px 16px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:transform .1s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(180deg,#2ef07a,#14b656);color:#04170c;box-shadow:0 8px 22px -12px rgba(37,224,106,.9)}
+.btn.ghost{background:rgba(37,224,106,.08);color:var(--acc2);border:1px solid rgba(37,224,106,.25)}
+.btn.dark{background:#132a1e;color:var(--txt);border:1px solid var(--line)}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
+.btn.icon{padding:9px;border-radius:12px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.badge.ok{background:rgba(37,224,106,.16);color:#7cf3a9;border:1px solid rgba(37,224,106,.35)}
+.badge.mut{background:rgba(138,169,154,.1);color:var(--muted);border:1px solid rgba(138,169,154,.18)}
+.badge.warn{background:rgba(255,184,77,.12);color:var(--warn);border:1px solid rgba(255,184,77,.3)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:rgba(18,41,28,.7);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:17px;color:var(--acc2)}
+.stat span{font-size:11px;color:var(--muted)}
+/* rings */
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.ring{position:relative;display:grid;place-items:center}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;font-size:12px;font-weight:800}
+.ring-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+/* inputs */
+input,select,textarea{font-family:inherit;font-size:14.5px;color:var(--txt);background:#0a1c13;
+  border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:rgba(37,224,106,.6);box-shadow:0 0 0 3px rgba(37,224,106,.12)}
+label.fl{display:block;font-size:12px;color:var(--muted);margin:10px 2px 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+/* nav */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;backdrop-filter:blur(18px);
+  background:linear-gradient(180deg,rgba(6,18,12,.86),rgba(6,18,12,.98));border-top:1px solid var(--line);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabs-in{max-width:470px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;
+  color:var(--muted);font-size:10.5px;font-weight:700;cursor:pointer;border:0;background:none;font-family:inherit}
+.tab.on{color:var(--acc);background:rgba(37,224,106,.1)}
+.tab svg{width:22px;height:22px}
+/* sheet */
+.backdrop{position:fixed;inset:0;background:rgba(2,8,5,.66);backdrop-filter:blur(3px);z-index:60;opacity:0;animation:fade .2s forwards}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:92vh;overflow:auto;
+  background:linear-gradient(180deg,#0d2117,#081710);border:1px solid var(--line);border-bottom:0;
+  border-radius:22px 22px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom));
+  max-width:470px;margin:0 auto;animation:up .26s cubic-bezier(.2,.9,.2,1)}
+.sheet .handle{width:44px;height:4px;border-radius:9px;background:#234a34;margin:0 auto 12px}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes fade{to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view{animation:fadeUp .22s ease}
+/* list rows */
+.list{display:flex;flex-direction:column;gap:8px}
+.li{display:flex;align-items:center;gap:10px;background:rgba(18,41,28,.55);border:1px solid var(--line);
+  border-radius:14px;padding:10px 12px}
+.li.tap{cursor:pointer}
+.li.tap:active{background:rgba(18,41,28,.9)}
+/* sets */
+.set{display:grid;grid-template-columns:34px 1fr 1fr 40px;gap:8px;align-items:center;margin-bottom:8px}
+.set .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#132a1e;
+  color:var(--muted);font-size:12.5px;font-weight:800}
+.set.done .n{background:rgba(37,224,106,.18);color:var(--acc)}
+.set.done input{border-color:rgba(37,224,106,.35)}
+.set input{padding:9px 8px;text-align:center;font-weight:700}
+.chk{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#0a1c13;display:grid;place-items:center;cursor:pointer;color:#2b5741}
+.chk.on{background:linear-gradient(180deg,#2ef07a,#14b656);border-color:transparent;color:#04170c}
+/* meal */
+.meal-h{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px}
+.meal-h b{font-size:14px}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-wrap}
+.msg.me{align-self:flex-start;background:linear-gradient(180deg,#2ef07a,#14b656);color:#04170c;border-bottom-right-radius:5px}
+.msg.bot{align-self:flex-end;background:#122a1d;border:1px solid var(--line);border-bottom-left-radius:5px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chipbtn{white-space:nowrap;font-size:12.5px;padding:7px 11px;border-radius:999px;background:rgba(37,224,106,.08);
+  border:1px solid rgba(37,224,106,.25);color:var(--acc2);font-family:inherit;cursor:pointer}
+.composer{position:sticky;bottom:0;display:flex;gap:8px;padding:8px 0 4px;background:linear-gradient(180deg,transparent,var(--bg) 35%)}
+/* misc */
+.divider{height:1px;background:var(--line);margin:12px 0}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;padding:6px 10px;border-radius:999px;background:#0d2217;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-family:inherit}
+.pill.on{background:rgba(37,224,106,.14);border-color:rgba(37,224,106,.4);color:var(--acc2)}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(37,224,106,.25);border-top-color:var(--acc);animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hero{background:linear-gradient(150deg,rgba(37,224,106,.16),rgba(37,224,106,.03) 60%),#0c2015;
+  border:1px solid rgba(37,224,106,.25);border-radius:20px;padding:16px}
+.bar{height:7px;border-radius:9px;background:#122a1d;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#14b656,#2ef07a);transition:width .4s}
+table.min{width:100%;border-collapse:collapse;font-size:13px}
+table.min td{padding:6px 2px;border-bottom:1px solid rgba(27,58,41,.6)}
+table.min td:last-child{text-align:left;font-weight:700}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo" id="logoMark"></div>
+  <div class="brand"><b>Amer Fit</b><span>Eng Amer Karim</span></div>
+  <div class="spacer"></div>
+  <div class="chip" id="streakChip"></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<nav class="tabs"><div class="tabs-in" id="tabs"></div></nav>
+<div id="modalRoot"></div>
+<script>
+const EXERCISES=[{"id":12,"ar":"ضم أرجل ماكينة","en":"Seated Hip Adduction","grp":"أرجل","v":"https://wger.de/media/exercise-video/12/a79a9c84-d84f-4152-a8f1-8c524343f0c3.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":20.9},{"id":46,"ar":"لانجز بالبار","en":"Barbell Lunges Standing","grp":"أرجل","v":"https://wger.de/media/exercise-video/46/2c48bf6f-e1ba-406c-9a5e-48707abcf4c5.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.1},{"id":73,"ar":"بنش برس بالبار","en":"Bench Press","grp":"صدر","v":"https://wger.de/media/exercise-video/73/636fc5a2-b156-4de7-9c1a-6f9ff8a74ccb.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.9},{"id":75,"ar":"بنش برس دمبل","en":"Benchpress Dumbbells","grp":"صدر","v":"https://wger.de/media/exercise-video/75/9b11376f-ba10-4e74-b43d-fd22a077e960.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":14.1},{"id":81,"ar":"سحب دمبل ذراع واحدة","en":"Bent Over Dumbbell Rows (Single Arm)","grp":"ظهر","v":"https://wger.de/media/exercise-video/81/e77555c7-8165-44c9-904d-2007471d8232.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":22.6},{"id":82,"ar":"رفرفة خلفي منحني","en":"Bent-over Lateral Raises","grp":"كتف","v":"https://wger.de/media/exercise-video/82/9f73d70f-3a98-4217-8721-1497b033e224.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":6.4},{"id":83,"ar":"سحب منحني بالبار","en":"Bent Over Rowing","grp":"ظهر","v":"https://wger.de/media/exercise-video/83/3719fa1a-33f3-44f8-a521-44f26731f7cf.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":15.2},{"id":91,"ar":"بايسبس بار","en":"Biceps Curls With Barbell","grp":"بايسبس","v":"https://wger.de/media/exercise-video/91/116bd377-03f1-4cbb-b766-0e7b71fedc77.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":11.2},{"id":92,"ar":"بايسبس دمبل","en":"Biceps Curls With Dumbbell","grp":"بايسبس","v":"https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.9},{"id":95,"ar":"بايسبس كابل","en":"Biceps Curl With Cable","grp":"بايسبس","v":"https://wger.de/media/exercise-video/95/8294680f-3e56-4947-af14-9d66645dd8e2.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.8},{"id":161,"ar":"بولوفر دمبل","en":"Cross-Bench Dumbbell Pullovers","grp":"صدر","v":"https://wger.de/media/exercise-video/161/3d9b72f6-22da-49f1-93eb-3d09ba7070e4.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":12.9},{"id":184,"ar":"ديدليفت","en":"Deadlifts","grp":"أرجل","v":"https://wger.de/media/exercise-video/184/264851ae-0fa3-4ff8-9f55-4208c7fe1f2d.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":19.8},{"id":194,"ar":"متوازي (ديبس)","en":"Dips","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/194/7bd969ea-a602-420b-ab92-607388f2f91b.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.1},{"id":205,"ar":"لانجز دمبل","en":"Dumbbell Lunges Standing","grp":"أرجل","v":"https://wger.de/media/exercise-video/205/93b5f6bd-bddc-4a47-9a7c-f1be45c52b1c.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":17.9},{"id":206,"ar":"لانجز مشي دمبل","en":"Dumbbell Lunges Walking","grp":"أرجل","v":"https://wger.de/media/exercise-video/206/bbf28534-6771-4bb3-934a-e8a7cb7961b8.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":14.3},{"id":211,"ar":"ترايسبس دمبل فوق الرأس","en":"Dumbbell Triceps Extension","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/211/12fa59a1-5578-4b5c-bb23-f71bc98afa09.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":17.0},{"id":222,"ar":"فيس بول","en":"Facepull","grp":"كتف","v":"https://wger.de/media/exercise-video/222/8cce1853-e034-4953-8c41-0ba52b4442e7.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.7},{"id":238,"ar":"تفتيح صدر دمبل","en":"Fly With Dumbbells","grp":"صدر","v":"https://wger.de/media/exercise-video/238/8b5935a2-0cfb-4579-9e8f-40b6218d1d25.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":45.9},{"id":245,"ar":"سكل كراشر دمبل","en":"Skullcrusher Dumbbells","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/245/dc3e5939-7f95-44a1-8329-a62941d04a84.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":12.8},{"id":246,"ar":"سكل كراشر بار متعرج","en":"Skullcrusher SZ-bar","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/246/0f5dd0d2-6c1e-4482-bdd5-6d4532e2e64d.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.9},{"id":256,"ar":"رفرفة أمامي","en":"Front Raises","grp":"كتف","v":"https://wger.de/media/exercise-video/256/c45375e3-e0a6-4d1b-ac0d-0364c97e399f.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.4},{"id":257,"ar":"سكوات أمامي","en":"Front Squats","grp":"أرجل","v":"https://wger.de/media/exercise-video/257/2a94a916-5508-41d7-8a6f-d98baf3f085e.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.2},{"id":272,"ar":"هامر كيرل","en":"Hammer Curls","grp":"بايسبس","v":"https://wger.de/media/exercise-video/272/90caa959-13da-4620-94cb-d99212158bb8.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.4},{"id":275,"ar":"هامر كابل","en":"Hammercurls on Cable","grp":"بايسبس","v":"https://wger.de/media/exercise-video/275/aa8b1e86-f7ab-45c1-8bc7-19275b47cacb.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":7.6},{"id":294,"ar":"هيب ثراست","en":"Hip Thrust","grp":"أرجل","v":"https://wger.de/media/exercise-video/294/c6cf78b8-25b8-4afe-854b-6d29af10fcc9.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":26.1},{"id":341,"ar":"سكوات مولتي برس","en":"Squats on Multipress","grp":"أرجل","v":"https://wger.de/media/exercise-video/341/cef007d0-38a1-4534-a7f9-bed5309e0c95.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":11.9},{"id":348,"ar":"رفرفة جانبي","en":"Lateral Raises","grp":"كتف","v":"https://wger.de/media/exercise-video/348/db747ec0-6f38-4735-a0e4-5e5048a7536c.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":18.2},{"id":349,"ar":"سحب جانبي كابل","en":"Lateral Rows on Cable, One Armed","grp":"ظهر","v":"https://wger.de/media/exercise-video/349/c4f0a4e3-fac5-427e-952e-32f68f759730.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":13.2},{"id":355,"ar":"سحب علوي","en":"Lat Pull Down (Straight Back)","grp":"ظهر","v":"https://wger.de/media/exercise-video/355/f4e760e3-bc34-4aa1-a1b4-650a07338377.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":19.1},{"id":365,"ar":"مرجحة أرجل نائم","en":"Leg Curls (laying)","grp":"أرجل","v":"https://wger.de/media/exercise-video/365/61c8c988-2a61-4254-b992-52f68b822eff.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":15.1},{"id":366,"ar":"مرجحة أرجل جالس","en":"Leg Curls (sitting)","grp":"أرجل","v":"https://wger.de/media/exercise-video/366/b230ec0b-1c08-4578-9d27-7e7fd5ff6392.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":24.9},{"id":367,"ar":"مرجحة أرجل واقف","en":"Leg Curls (standing)","grp":"أرجل","v":"https://wger.de/media/exercise-video/367/514f8af8-876e-43c5-9b44-54c984d94f88.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":14.9},{"id":371,"ar":"دفع أرجل","en":"Leg Press","grp":"أرجل","v":"https://wger.de/media/exercise-video/371/ead7ed04-41e9-46f2-86c4-72694229ba72.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":17.6},{"id":374,"ar":"دفع أرجل واسع","en":"Leg Presses (wide)","grp":"أرجل","v":"https://wger.de/media/exercise-video/374/4f1ab810-83fd-44c7-9587-71b569781102.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":21.5},{"id":375,"ar":"هاك سكوات","en":"Leg Press on Hackenschmidt Machine","grp":"أرجل","v":"https://wger.de/media/exercise-video/375/042c0c50-5186-439f-acd7-653880231508.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":32.4},{"id":379,"ar":"بنش ماكينة","en":"Leverage Machine Chest Press","grp":"صدر","v":"https://wger.de/media/exercise-video/379/8de493cd-9bed-4791-8260-1a11485452a0.mp4","au":"gustavo5","lic":"CC-BY-SA 4","dur":0.0},{"id":380,"ar":"سحب أرضي ماكينة ذراع","en":"Leverage Machine Iso Row","grp":"ظهر","v":"https://wger.de/media/exercise-video/380/ecf00a6d-4f92-4ee6-88eb-dbc4ba613120.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":6.8},{"id":448,"ar":"بندلاي رو","en":"Pendelay Rows","grp":"ظهر","v":"https://wger.de/media/exercise-video/448/00aeec11-15ff-4ce0-a880-b0f411632987.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":14.5},{"id":465,"ar":"بايسبس بريتشر","en":"Preacher Curls","grp":"بايسبس","v":"https://wger.de/media/exercise-video/465/be212721-5167-4a2f-9a16-70d8a8c5aec7.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":16.2},{"id":475,"ar":"عقلة","en":"Pull-ups","grp":"ظهر","v":"https://wger.de/media/exercise-video/475/11ab2a25-ca6b-481f-9161-1043c17e2534.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":18.8},{"id":477,"ar":"عقلة ماكينة","en":"Pull Ups on Machine","grp":"ظهر","v":"https://wger.de/media/exercise-video/477/ad0da0a4-fe77-4c21-ba44-abb85a603f5f.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":18.8},{"id":507,"ar":"رومانيان ديدليفت","en":"Romanian Deadlift","grp":"أرجل","v":"https://wger.de/media/exercise-video/507/b683ff23-5eb7-4631-bd82-12ca7cd61165.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":13.0},{"id":512,"ar":"سحب أرضي ضيق","en":"Rowing seated, narrow grip","grp":"ظهر","v":"https://wger.de/media/exercise-video/512/ab5212dc-7bd7-499e-9cc1-c6449948fe1b.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.5},{"id":537,"ar":"بنش عالي دمبل","en":"Incline Bench Press - Dumbbell","grp":"صدر","v":"https://wger.de/media/exercise-video/537/e8987644-a057-43e4-a404-b9794dfe23ad.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":27.4},{"id":538,"ar":"بنش عالي بالبار","en":"Incline Bench Press - Barbell","grp":"صدر","v":"https://wger.de/media/exercise-video/538/1add5513-4c51-49d1-affe-e8ccfc6a4526.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":19.9},{"id":543,"ar":"كتف ماكينة","en":"Shoulder Press, on Machine","grp":"كتف","v":"https://wger.de/media/exercise-video/543/73d2d156-0e3d-4a2b-8849-a3365863e83a.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":12.3},{"id":566,"ar":"كتف بار جالس","en":"Shoulder Press, Barbell","grp":"كتف","v":"https://wger.de/media/exercise-video/566/7e0d9484-1226-486c-9c57-990fac0e258a.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.9},{"id":567,"ar":"كتف دمبل جالس","en":"Shoulder Press, Dumbbells","grp":"كتف","v":"https://wger.de/media/exercise-video/567/f8d771f9-492f-4743-a45d-747a3ef735ae.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":6.5},{"id":570,"ar":"شراغ بالبار","en":"Shoulder Shrug","grp":"ظهر","v":"https://wger.de/media/exercise-video/570/d79897e2-4593-4e50-8e8f-eb43a692c123.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.7},{"id":572,"ar":"شراغ دمبل","en":"Shrugs, Dumbbells","grp":"ظهر","v":"https://wger.de/media/exercise-video/572/06aa0297-4619-45d5-bc25-90cce4979d1a.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":9.3},{"id":575,"ar":"شراغ مولتي برس","en":"Shrugs on Multipress","grp":"ظهر","v":"https://wger.de/media/exercise-video/575/412b58c0-b11a-4f05-9a3b-f57076ad3082.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":11.0},{"id":584,"ar":"بايسبس بريتشر ذراع واحدة","en":"Single-arm Preacher Curl","grp":"بايسبس","v":"https://wger.de/media/exercise-video/584/b9e771b9-0a63-4157-9aa2-6c3ccbeccfc3.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.6},{"id":590,"ar":"بطات جالس","en":"Sitting Calf Raises","grp":"بطات","v":"https://wger.de/media/exercise-video/590/aced4d22-1d08-49a0-90e8-09b2c07b7f00.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":20.7},{"id":615,"ar":"سكوات بالبار","en":"Squats","grp":"أرجل","v":"https://wger.de/media/exercise-video/615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":22.0},{"id":622,"ar":"بطات واقف","en":"Standing Calf Raises","grp":"بطات","v":"https://wger.de/media/exercise-video/622/53776e4d-a2f3-4042-b3c1-b0f2be2d99af.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":16.8},{"id":630,"ar":"سومو ديدليفت","en":"Sumo Deadlift","grp":"أرجل","v":"https://wger.de/media/exercise-video/630/f5e3c55a-d660-446d-90ae-692b07cfaec0.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":27.6},{"id":655,"ar":"ترايسبس كيك باك دمبل","en":"Tricep Dumbbell Kickback","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/655/ccc244f4-5963-40f0-9135-b215c3b173cb.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.2},{"id":659,"ar":"ترايسبس كابل","en":"Triceps Extensions on Cable","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/659/79051f8d-83b4-47e5-8397-234f6a7fde22.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":15.0},{"id":660,"ar":"ترايسبس كابل بالبار","en":"Triceps Extensions on Cable With Bar","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/660/8dd24e01-ea03-4140-9ffd-361f74ebe38f.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":19.2},{"id":687,"ar":"كتف بالبار واقف","en":"Overhead Press","grp":"كتف","v":"https://wger.de/media/exercise-video/687/5f488060-d579-42f3-b9db-a74f533a92e4.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.4},{"id":693,"ar":"سحب رأسي بار متعرج","en":"Upright Row, SZ-bar","grp":"كتف","v":"https://wger.de/media/exercise-video/693/61140d65-3014-49b6-9d18-f98f71153e03.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":13.3},{"id":802,"ar":"لانجز مشي بالبار","en":"Barbell Lunges Walking","grp":"أرجل","v":"https://wger.de/media/exercise-video/802/9ebb6c1d-24d0-4ae5-a0ee-06ab7f9662e8.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":12.7},{"id":803,"ar":"ترايسبس كابل ذراع واحدة","en":"One Arm Triceps Extensions on Cable","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/803/1fddad2d-5db2-410c-bab4-e7de13de676b.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":9.3},{"id":909,"ar":"نوردك عكسي","en":"Reverse Nordic Curl","grp":"أرجل","v":"https://wger.de/media/exercise-video/909/2ba309a0-451a-4cd5-bc4e-72c075ab70b2.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":23.6},{"id":1117,"ar":"سحب أرضي جالس","en":"Seated Cable Row","grp":"ظهر","v":"https://wger.de/media/exercise-video/1117/164a6d0d-dacf-44f3-81f1-8e74a35b0300.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":12.1},{"id":1138,"ar":"سحب علوي عالي","en":"Incline bench pulldown","grp":"ظهر","v":"https://wger.de/media/exercise-video/1138/2000c007-1e08-4999-9515-da5b84f277b9.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":14.6},{"id":1192,"ar":"بايسبس دمبل بالتبادل","en":"Alternating Biceps Curls With Dumbbell","grp":"بايسبس","v":"https://wger.de/media/exercise-video/1192/83e33344-7543-4e0f-81b4-43990d38e7f3.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":12.7},{"id":1270,"ar":"تفتيح صدر كابل منخفض","en":"Low Pulley Cable Fly","grp":"صدر","v":"https://wger.de/media/exercise-video/1270/ba908bfe-ce54-4d14-be88-f5f5827761f0.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":29.2},{"id":1304,"ar":"ميدوز رو","en":"Meadows Row","grp":"ظهر","v":"https://wger.de/media/exercise-video/1304/ce88956b-bc16-499d-a71d-7cf4d7147906.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":14.6},{"id":1414,"ar":"هاك سكوات ماكينة","en":"Hack Squats","grp":"أرجل","v":"https://wger.de/media/exercise-video/1414/c2928ee4-f89a-458c-aa44-eadc36049a17.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":23.2},{"id":1480,"ar":"ترايسبس نائم","en":"Lying Triceps Extensions","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/1480/c02011b0-2a2e-4fc1-a5d7-fb5c861b65ad.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":16.6},{"id":1509,"ar":"ترايسبس كيك باك كابل","en":"Cable Tricep Kickback","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/1509/2a423950-1004-4f5c-a36c-a94d66e40749.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":13.6},{"id":1513,"ar":"ترايسبس كابل فوق الرأس","en":"Overhead Cable Tricep Extension","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/1513/fd300c18-73e5-4441-a863-833e5bde49a2.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.7},{"id":1593,"ar":"سكوات بلغاري على سميث","en":"Smith Machine Split Squat","grp":"أرجل","v":"https://wger.de/media/exercise-video/1593/96717c9e-b249-48dd-a344-68752dffcce4.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":14.3},{"id":1660,"ar":"بنش كابل عالي","en":"Cable Chest Press - Incline","grp":"صدر","v":"https://wger.de/media/exercise-video/1660/af97b9ee-c20c-48d1-9618-c660cf9627c3.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":13.6},{"id":1690,"ar":"تفتيح صدر عالي كابل","en":"Cable Fly Upper Chest","grp":"صدر","v":"https://wger.de/media/exercise-video/1690/b1e020da-fd83-4953-b3b0-248cdfae675b.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":28.3},{"id":1691,"ar":"تفتيح صدر منخفض كابل","en":"Cable Fly Lower Chest","grp":"صدر","v":"https://wger.de/media/exercise-video/1691/d6f679ac-5ab1-489b-97e5-2425d4606698.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":10.0},{"id":1694,"ar":"بنش ماكينة مستوي","en":"Flat Machine Press","grp":"صدر","v":"https://wger.de/media/exercise-video/1694/f6e35627-9e39-4feb-92be-21e7837afe0c.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":25.2},{"id":1706,"ar":"سكوات بلغاري دمبل","en":"Bulgarian Squat with Dumbbells","grp":"أرجل","v":"https://wger.de/media/exercise-video/1706/b49070e3-e460-4ad5-be17-fbcaa13ba6e9.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":18.9},{"id":1725,"ar":"سحب أرضي ماكينة","en":"Seated Row (Machine)","grp":"ظهر","v":"https://wger.de/media/exercise-video/1725/e5b7deff-3201-4e96-a6f9-64f0a316dd02.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":15.6},{"id":1726,"ar":"سحب كابل بذراع مستقيمة","en":"Straight-Arm Pulldown (Cable)","grp":"ظهر","v":"https://wger.de/media/exercise-video/1726/5be24e07-c686-41e5-ba99-09155223bf89.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":11.4},{"id":1731,"ar":"رفرفة أمامي كابل","en":"Front Raise (Cable)","grp":"كتف","v":"https://wger.de/media/exercise-video/1731/9b6c6282-b62a-43aa-98a4-98f236e3a7ee.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":12.8},{"id":1744,"ar":"رفرفة جانبي ماكينة","en":"Machine Side Lateral Raises","grp":"كتف","v":"https://wger.de/media/exercise-video/1744/252137db-e041-426c-8445-dc1278283e1d.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":6.3},{"id":1747,"ar":"سكوات سميث","en":"Smith machine squat","grp":"أرجل","v":"https://wger.de/media/exercise-video/1747/7af1d939-4e91-40ad-85f0-07cd809597c9.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":21.0},{"id":1748,"ar":"فتح أرجل ماكينة","en":"Machine Hip Abduction","grp":"أرجل","v":"https://wger.de/media/exercise-video/1748/a98aa4e6-59be-44f0-83a6-f389e7395d8a.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":26.2},{"id":1773,"ar":"بنش عالي ماكينة","en":"Legend Incline Bench Press","grp":"صدر","v":"https://wger.de/media/exercise-video/1773/616c91f9-2970-4632-958f-a41a4a699bdd.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":11.3},{"id":1775,"ar":"رفرفة خلفي بيك دك","en":"Pec deck rear delt fly","grp":"كتف","v":"https://wger.de/media/exercise-video/1775/a0d24896-15c7-402b-ab00-3c8289b62615.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":9.8},{"id":1900,"ar":"ترايسبس حبل","en":"Tricep Rope Pushdowns","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/1900/f7a3e1ae-0cc7-4988-a82e-58e7a5a8e215.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.7},{"id":1922,"ar":"تفتيح صدر كابل","en":"Seated Cable chest fly","grp":"صدر","v":"https://wger.de/media/exercise-video/1922/ca41bcdc-e07b-40d3-a8c5-49cc59713710.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":8.2},{"id":1928,"ar":"سحب أرضي جالس V","en":"Seated V-Grip Row","grp":"ظهر","v":"https://wger.de/media/exercise-video/1928/8548f3aa-ea45-46ed-99d0-ebdf1b5c2dd1.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":15.8},{"id":1969,"ar":"ترايسبس كابل ذراع واحدة (٢)","en":"Single-arm cable pushdown","grp":"ترايسبس","v":"https://wger.de/media/exercise-video/1969/27402ef5-fc94-4302-a913-f6dc17dec9a5.MP4","au":"Goulart","lic":"CC-BY-SA 4","dur":16.4},{"id":2623,"ar":"سحب علوي بشرائح","en":"Plate-Loaded Lat Pulldown","grp":"ظهر","v":"https://wger.de/media/exercise-video/2623/a04b82ad-1c7f-4d11-92d1-45984f343f39.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":16.9},{"id":2669,"ar":"سحب دمبل منحني بالذراعين","en":"Bent Over Dumbbell Rows (Two Arms)","grp":"ظهر","v":"https://wger.de/media/exercise-video/2669/812acc12-bc73-4fed-b00f-732c43dcf369.mp4","au":"Goulart","lic":"CC-BY-SA 4","dur":16.9},{"id":"pushup","ar":"تمرين ضغط","en":"Push-ups","grp":"صدر","v":null},{"id":"plank","ar":"بلانك","en":"Plank","grp":"بطن","v":null},{"id":"crunch","ar":"كرانش","en":"Crunches","grp":"بطن","v":null},{"id":"legraise","ar":"رفع أرجل نائم","en":"Leg raises","grp":"بطن","v":null},{"id":"russian","ar":"التوائي روسي","en":"Russian twist","grp":"بطن","v":null},{"id":"burpee","ar":"بيربي","en":"Burpees","grp":"بطن","v":null},{"id":"bodyweight-squat","ar":"سكوات بوزن الجسم","en":"Bodyweight squat","grp":"أرجل","v":null},{"id":"treadmill","ar":"مشي على المشاية","en":"Treadmill walk","grp":"كارديو","v":null},{"id":"cycling","ar":"عجلة ثابتة","en":"Stationary bike","grp":"كارديو","v":null},{"id":"rowing","ar":"تجديف","en":"Rowing machine","grp":"كارديو","v":null},{"id":"jump-rope","ar":"نط الحبل","en":"Jump rope","grp":"كارديو","v":null}];
+// [ar, aliases, cal, protein, carbs, fat, serving grams, serving label, group]  (per 100 g unless noted)
+const FOODS=[
+["كشري","koshari|koshary|كشرى",175,6.5,31,3,350,"طبق","وجبات"],
+["أرز أبيض مطبوخ","rice|white rice|ارز|رز",130,2.7,28,0.3,200,"كوب","كارب"],
+["أرز بالشعرية","rice with vermicelli|شعرية",150,3,31,1.5,200,"كوب","كارب"],
+["أرز مقلي","fried rice",190,4,30,6,200,"كوب","كارب"],
+["مكرونة مطبوخة","pasta|macaroni|مكرونه",158,5.8,31,0.9,200,"كوب","كارب"],
+["مكرونة بالبشاميل","bechamel pasta|بشاميل",190,8,22,8,300,"طبق","وجبات"],
+["مكرونة بالجبنة","mac and cheese",180,7,20,8,250,"طبق","وجبات"],
+["عيش بلدي","baladi bread|eish|خبز",265,8.5,52,1.5,90,"رغيف","كارب"],
+["عيش فينو","fino bread|صمون",275,8,54,2,60,"رغيف","كارب"],
+["عيش سن","whole wheat bread|brown bread|قمح كامل",250,9,48,3,60,"رغيف","كارب"],
+["توست أبيض","toast|white bread|توست",265,9,49,3.2,30,"شريحة","كارب"],
+["شوفان","oats|oatmeal|اوتميل",389,16.9,66,6.9,40,"كوب جاف","كارب"],
+["كورن فليكس","corn flakes|كورنفليكس",357,7,84,0.4,30,"كوب","كارب"],
+["برغل","bulgur",342,12,76,1.3,50,"كوب جاف","كارب"],
+["فريكة","freekeh|فريك",350,12,72,2,50,"كوب جاف","كارب"],
+["بطاطس مسلوقة","potato|boiled potato|بطاطا مسلوقة",87,2,20,0.1,150,"حبة وسط","كارب"],
+["بطاطس مقلية","fries|french fries|شيبسي مقلي",312,3.4,41,15,100,"طبق صغير","سناكس"],
+["بطاطا حلوة","sweet potato|بطاطة حلوة",86,1.6,20,0.1,150,"حبة","كارب"],
+["ذرة","corn|ذرة حلوة",86,3.3,19,1.4,100,"كوب","كارب"],
+["بطاطس بوريه","mashed potato|بورية",113,2,17,4,200,"طبق","كارب"],
+["صدور فراخ مشوية","chicken breast|grilled chicken|فراخ|دجاج",165,31,0,3.6,150,"صدر","بروتين"],
+["ورك فراخ مشوي","chicken thigh|فخدة فراخ",209,26,0,11,150,"قطعة","بروتين"],
+["فراخ بانيه","breaded chicken|panee|بانية",250,20,12,13,150,"قطعة","بروتين"],
+["لحمة بقري مشوية","beef|steak|لحم",250,26,0,15,150,"قطعة","بروتين"],
+["لحمة مفرومة","minced meat|ground beef|كفتة",250,24,0,17,100,"طبق","بروتين"],
+["كبدة","liver|beef liver|كبد",135,20,3.9,3.6,100,"طبق","بروتين"],
+["لانشون","luncheon|لانشون فراخ",230,12,5,18,50,"شرائح","بروتين"],
+["سجق","sausage|سوسيس",300,13,3,26,100,"طبق","بروتين"],
+["سمك بلطي","tilapia|بلطي",96,20,0,1.7,150,"سمكة","بروتين"],
+["سمك مشوي","grilled fish|سمك",130,22,0,4,150,"فيليه","بروتين"],
+["تونة في الماء","tuna|canned tuna|تونة",116,26,0,1,100,"علبة","بروتين"],
+["تونة بالزيت","tuna in oil",200,25,0,11,100,"علبة","بروتين"],
+["جمبري","shrimp|جمبرى|روبيان",99,24,0.2,0.3,100,"طبق","بروتين"],
+["بيضة مسلوقة","egg|boiled egg|بيض",155,13,1.1,11,50,"حبة","بروتين"],
+["بيض مقلي","fried egg|بيض مقلي",196,13.6,0.8,15,50,"حبة","بروتين"],
+["بياض بيض","egg white|بياض",52,11,0.7,0.2,33,"حبة","بروتين"],
+["فول مدمس","fava beans|ful|فول",110,7.6,19,0.5,200,"طبق","بروتين"],
+["طعمية","falafel|ta'meya|فلافل",330,13,32,18,60,"قطعة","بروتين"],
+["بصارة","bessara|بصره",120,8,18,2,200,"طبق","بروتين"],
+["لوبيا","black eyed peas|لوبيا",130,8,22,1,200,"طبق","بروتين"],
+["عدس","lentils|عدس",116,9,20,0.4,200,"طبق","بروتين"],
+["حمص","chickpeas|حمص شام",164,9,27,2.6,150,"طبق","بروتين"],
+["فاصوليا بيضاء","white beans|فاصوليا",130,8,23,0.5,200,"طبق","بروتين"],
+["لبن كامل","milk|full fat milk|حليب",61,3.2,4.8,3.3,240,"كوب","ألبان"],
+["لبن خالي الدسم","skim milk|لبن خفيف",34,3.4,5,0.1,240,"كوب","ألبان"],
+["زبادي","yogurt|زبادي",61,3.5,4.7,3.3,170,"علبة","ألبان"],
+["زبادي يوناني","greek yogurt|يوناني",97,9,3.6,5,170,"علبة","ألبان"],
+["جبنة قريش","cottage cheese|قريش",98,11,3.4,4.3,100,"طبق","ألبان"],
+["جبنة بيضاء","white cheese|feta|جبنة",264,14,4,21,30,"قطعة","ألبان"],
+["جبنة رومي","roumy cheese|رومي",380,25,2,30,30,"شريحة","ألبان"],
+["جبنة شيدر","cheddar|شيدر",403,25,1.3,33,30,"شريحة","ألبان"],
+["جبنة موتزاريلا","mozzarella|موتزاريلا",300,22,2.2,22,30,"شريحة","ألبان"],
+["لبنة","labneh|لبنه",150,8,4,11,50,"طبق","ألبان"],
+["قشطة","cream|قشده",340,2,3,36,30,"ملعقة","ألبان"],
+["زبدة","butter|زبده",717,0.9,0.1,81,10,"ملعقة","دهون"],
+["جبنة كريمي","cream cheese|كريمي",342,6,4,34,30,"ملعقة","ألبان"],
+["زيت زيتون","olive oil|زيت",884,0,0,100,10,"ملعقة","دهون"],
+["زيت نباتي","vegetable oil|زيت ذرة",884,0,0,100,10,"ملعقة","دهون"],
+["طحينة","tahini|طحينه",595,17,21,54,15,"ملعقة","دهون"],
+["زبدة فول سوداني","peanut butter|بينت بتر",588,25,20,50,15,"ملعقة","دهون"],
+["لوز","almonds|لوز",579,21,22,50,30,"حفنة","دهون"],
+["كاجو","cashew|كاجو",553,18,30,44,30,"حفنة","دهون"],
+["بندق","hazelnut|بندق",628,15,17,61,30,"حفنة","دهون"],
+["فول سوداني","peanuts|سوداني",567,26,16,49,30,"حفنة","دهون"],
+["جوز","walnuts|عين جمل",654,15,14,65,30,"حفنة","دهون"],
+["بذور شيا","chia seeds|شيا",486,17,42,31,15,"ملعقة","دهون"],
+["بذور كتان","flax seeds|كتان",534,18,29,42,15,"ملعقة","دهون"],
+["خيار","cucumber|خيار",15,0.7,3.6,0.1,100,"حبة","خضار"],
+["طماطم","tomato|بندورة",18,0.9,3.9,0.2,120,"حبة","خضار"],
+["خس","lettuce|خس",15,1.4,2.9,0.2,100,"طبق","خضار"],
+["جرجير","arugula|rocket|جرجير",25,2.6,3.7,0.7,100,"طبق","خضار"],
+["بصل","onion|بصل",40,1.1,9.3,0.1,100,"حبة","خضار"],
+["بامية","okra|بامية",33,1.9,7.5,0.2,200,"طبق","خضار"],
+["ملوخية","molokhia|ملوخيه",60,2,8,2,250,"طبق","خضار"],
+["سبانخ","spinach|سبانخ",23,2.9,3.6,0.4,100,"طبق","خضار"],
+["كوسة","zucchini|كوسه",17,1.2,3.1,0.3,150,"حبة","خضار"],
+["باذنجان","eggplant|بتنجان",25,1,6,0.2,150,"حبة","خضار"],
+["فلفل أخضر","green pepper|فلفل",20,0.9,4.6,0.2,100,"حبة","خضار"],
+["جزر","carrot|جزر",41,0.9,10,0.2,100,"حبة","خضار"],
+["بروكلي","broccoli|بروكلى",34,2.8,7,0.4,100,"كوب","خضار"],
+["قرنبيط","cauliflower|قرنبيط",25,1.9,5,0.3,100,"كوب","خضار"],
+["فطر","mushroom|مشروم",22,3.1,3.3,0.3,100,"كوب","خضار"],
+["بازلاء","peas|بسلة",81,5.4,14,0.4,100,"كوب","خضار"],
+["محشي كرنب","stuffed cabbage|محشي",110,4,16,3,250,"طبق","وجبات"],
+["محشي ورق عنب","stuffed vine leaves|ورق عنب",130,4,18,4,200,"طبق","وجبات"],
+["سلطة خضراء","salad|green salad|سلطة",45,1.5,6,2,200,"طبق","خضار"],
+["بابا غنوج","baba ghanoush|بابا غنوج",130,2.5,9,10,100,"طبق","خضار"],
+["تفاح","apple|تفاح",52,0.3,14,0.2,180,"حبة","فاكهة"],
+["موز","banana|موز",89,1.1,23,0.3,120,"حبة","فاكهة"],
+["برتقال","orange|برتقان",47,0.9,12,0.1,150,"حبة","فاكهة"],
+["يوسفي","mandarin|يوسفندي",53,0.8,13,0.3,100,"حبة","فاكهة"],
+["عنب","grapes|عنب",69,0.7,18,0.2,150,"كوب","فاكهة"],
+["فراولة","strawberry|فراولة",32,0.7,7.7,0.3,150,"كوب","فاكهة"],
+["بطيخ","watermelon|بطيخ",30,0.6,7.6,0.2,300,"شريحة","فاكهة"],
+["شمام","melon|شمام",34,0.8,8,0.2,200,"شريحة","فاكهة"],
+["مانجو","mango|مانجا",60,0.8,15,0.4,200,"حبة","فاكهة"],
+["جوافة","guava|جوافة",68,2.6,14,1,150,"حبة","فاكهة"],
+["تمر","dates|بلح",282,2.5,75,0.4,25,"حبة","فاكهة"],
+["رمان","pomegranate|رمان",83,1.7,19,1.2,150,"حبة","فاكهة"],
+["تين","fig|تين",74,0.8,19,0.3,100,"حبة","فاكهة"],
+["عصير برتقال","orange juice|عصير",45,0.7,10,0.2,240,"كوب","مشروبات"],
+["بيتزا","pizza|بيتزا",266,11,33,10,150,"شريحة","وجبات"],
+["برجر","burger|hamburger|برجر",295,17,24,15,200,"ساندوتش","وجبات"],
+["شاورما فراخ","shawarma|شاورما",220,18,15,10,250,"ساندوتش","وجبات"],
+["شاورما لحمة","beef shawarma|شاورما لحم",250,17,15,14,250,"ساندوتش","وجبات"],
+["ساندوتش فلافل","falafel sandwich|فول وفلافل",280,9,35,12,200,"ساندوتش","وجبات"],
+["كبدة إسكندراني","iskandarani liver|كبدة سجق",200,16,10,11,200,"طبق","وجبات"],
+["فطير مشلتت","feteer|فطير",350,7,40,18,200,"قطعة","وجبات"],
+["حواوشي","hawawshi|حواوشي",280,16,20,15,200,"قطعة","وجبات"],
+["كريب","crepe|كريب",220,6,30,8,150,"قطعة","وجبات"],
+["شوربة عدس","lentil soup|شوربة",80,5,12,1.5,250,"طبق","وجبات"],
+["شوربة فراخ","chicken soup|شوربة فراخ",45,4,4,1.5,250,"طبق","وجبات"],
+["سلطة تونة","tuna salad",160,14,4,10,200,"طبق","وجبات"],
+["بيض بالطماطم","shakshuka|شكشوكة",110,8,5,6,250,"طبق","وجبات"],
+["شوكولاتة","chocolate|شيكولاتة",546,5,61,31,30,"قطعة","سناكس"],
+["بسكويت","biscuit|cookie|بسكوت",480,6,65,21,30,"قطعة","سناكس"],
+["كيك","cake|كيكة",350,5,50,15,80,"قطعة","سناكس"],
+["آيس كريم","ice cream|ايس كريم",207,3.5,24,11,100,"كوب","سناكس"],
+["حلاوة طحينية","halva|حلاوة",520,12,50,30,30,"قطعة","سناكس"],
+["بسبوسة","basbousa|بسبوسة",350,5,50,14,60,"قطعة","سناكس"],
+["كنافة","kunafa|كنافة",380,6,45,19,100,"قطعة","سناكس"],
+["مكسرات مشكلة","mixed nuts|مكسرات",600,20,20,52,30,"حفنة","سناكس"],
+["شيبسي","chips|potato chips|شيبسى",536,7,53,34,50,"كيس","سناكس"],
+["فشار","popcorn|مقرمشات",387,13,78,4,30,"كوب","سناكس"],
+["عسل","honey|عسل",304,0.3,82,0,15,"ملعقة","سناكس"],
+["سكر","sugar|سكر",400,0,100,0,5,"ملعقة صغيرة","سناكس"],
+["شاي بدون سكر","tea|شاي",1,0,0.2,0,240,"كوب","مشروبات"],
+["قهوة سادة","coffee|black coffee|قهوة",2,0.1,0,0,240,"كوب","مشروبات"],
+["نسكافيه باللبن","instant coffee with milk|نسكافيه",60,2,8,2,200,"كوب","مشروبات"],
+["كولا","cola|pepsi|بيبسي",42,0,11,0,330,"علبة","مشروبات"],
+["عصير مانجو","mango juice|عصير مانجا",54,0.3,13,0.1,240,"كوب","مشروبات"],
+["مياه","water|ميه",0,0,0,0,250,"كوب","مشروبات"],
+["مشروب طاقة","energy drink|ريد بول",45,0,11,0,250,"علبة","مشروبات"],
+["واي بروتين","whey protein|واي",380,78,6,4,30,"سكوب","مكملات"],
+["كرياتين","creatine|كرياتين",0,0,0,0,5,"ملعقة صغيرة","مكملات"],
+["مالتودكستريز","maltodextrin|مالتو",380,0,95,0,30,"سكوب","مكملات"],
+["بروتين بار","protein bar",350,30,35,10,60,"بار","مكملات"]
+];
+// ImageNet label -> [food index key by Arabic name, grams]
+const VISION_MAP={
+"cheeseburger":["برجر",200],"hamburger":["برجر",200],"hotdog":["سجق",100],"hot dog":["سجق",100],
+"pizza":["بيتزا",150],"burrito":["شاورما فراخ",200],"guacamole":["بابا غنوج",100],
+"plate":["سلطة خضراء",150],"tray":["أرز أبيض مطبوخ",200],"soup bowl":["شوربة عدس",250],
+"meat loaf":["لحمة مفرومة",150],"carbonara":["مكرونة بالبشاميل",250],"pretzel":["عيش فينو",60],
+"bagel":["عيش فينو",80],"French loaf":["عيش فينو",60],"french loaf":["عيش فينو",60],
+"mashed potato":["بطاطس بوريه",200],"french fries":["بطاطس مقلية",100],"ice cream":["آيس كريم",100],
+"icecream":["آيس كريم",100],"chocolate sauce":["شوكولاتة",30],"espresso":["قهوة سادة",30],
+"cup":["شاي بدون سكر",240],"coffee mug":["قهوة سادة",240],"eggnog":["لبن كامل",240],
+"banana":["موز",120],"orange":["برتقال",150],"lemon":["برتقال",100],"pineapple":["مانجو",150],
+"strawberry":["فراولة",150],"pomegranate":["رمان",150],"fig":["تين",100],"Granny Smith":["تفاح",180],
+"granny smith":["تفاح",180],"custard apple":["جوافة",150],"jackfruit":["مانجو",150],
+"broccoli":["بروكلي",100],"cauliflower":["قرنبيط",100],"head cabbage":["محشي كرنب",200],
+"cucumber":["خيار",100],"bell pepper":["فلفل أخضر",100],"mushroom":["فطر",100],
+"corn":["ذرة",100],"zucchini":["كوسة",150],"spaghetti squash":["مكرونة مطبوخة",200],
+"acorn squash":["كوسة",150],"butternut squash":["بطاطا حلوة",150],"artichoke":["بروكلي",100],
+"cardoon":["سبانخ",100],"rapeseed":["سلطة خضراء",100],"dough":["عيش بلدي",90],
+"baked goods":["عيش بلدي",90],"bread":["عيش بلدي",90],"loaf":["عيش فينو",60],
+"ham":["لانشون",50],"bacon":["سجق",50],"rotisserie":["ورك فراخ مشوي",150],
+"fried chicken":["فراخ بانيه",150],"buffalo":["لحمة بقري مشوية",150],"ox":["لحمة بقري مشوية",150],
+"salmon":["سمك مشوي",150],"fish":["سمك مشوي",150],"trout":["سمك مشوي",150],
+"pasta":["مكرونة مطبوخة",200],"noodle":["مكرونة مطبوخة",200],"sushi":["أرز أبيض مطبوخ",200],
+"plate of food":["كشري",350],"restaurant":["كشري",350],"dining table":["كشري",300],
+"pop bottle":["كولا",330],"beer bottle":["كولا",330],"water bottle":["مياه",500],
+"eggs":["بيضة مسلوقة",100],"omelette":["بيض مقلي",100],"cheese":["جبنة بيضاء",50],
+"yogurt":["زبادي",170],"milk can":["لبن كامل",240],"apple":["تفاح",180],"pear":["تفاح",180],
+"grapes":["عنب",150],"watermelon":["بطيخ",300],"melon":["شمام",200],"date":["تمر",25],
+"pomegranate ":["رمان",150],"cookie":["بسكويت",30],"cake":["كيك",80],"chocolate":["شوكولاتة",30],
+"honeycomb":["عسل",15],"pancake":["كريب",150],"waffle":["كريب",150],"donut":["كيك",80]
+};
+// قاعدة معرفة المدرب — إجابات مباشرة من غير إنترنت
+const COACH=[
+{k:["بروتين","protein","كم بروتين","احتياج البروتين"],a:"البروتين اللي بيبني عضل فعلاً: من 1.6 لـ 2.2 جرام لكل كيلو من وزنك في اليوم.\nلو وزنك 75 كيلو → 120 لـ 165 جرام بروتين.\nوزّعهم على 3–4 وجبات، كل وجبة 30–45 جرام، والمصادر: فراخ، لحمة، بيض، سمك، لبن، جبنة قريش، واي بروتين."},
+{k:["عجز","تنشيف","تخسيس","اخس","أنزل وزن","خسارة وزن","deficit"],a:"التنشيف = عجز سعرات بسيط + بروتين عالي + تمرين حديد.\nابدأ بعجز 300–500 سعرة عن احتياجك اليومي، واهدف تخسر 0.5–0.75% من وزنك في الأسبوع.\nالعجز الكبير بيحرق عضل، والصبر أهم من السرعة."},
+{k:["تضخيم","زيادة وزن","أزود وزن","bulk","surplus"],a:"التضخيم النضيف: زيادة 250–350 سعرة فوق احتياجك، ومعدل زيادة 0.25–0.5% من وزنك أسبوعيًا.\nبروتين 1.8–2.2 جم/كجم، كارب كفاية عشان التمرين، ونام 7–8 ساعات.\nلو بتزيد دهون بسرعة، قلل الزيادة 100 سعرة."},
+{k:["سرعة التخسيس","معدل نزول الوزن","كم أخسر"],a:"المعدل الصحي: 0.5–1% من وزنك في الأسبوع.\nيعني 75 كيلو → من 375 جرام لـ 750 جرام في الأسبوع.\nأسرع من كده = عضل ومياه وشعر وتساقط طاقة، وبعدها هترجع تزيد تاني."},
+{k:["ثبات الوزن","الوزن واقف","plateau","واقف مكانه"],a:"الوزن بيقف لأسباب: مياه، ملح، كارب، إمساك، أو إنك بقيت تحرق أقل.\nاستنى 10–14 يوم قبل ما تحكم، وقيس بالمتوسط الأسبوعي مش يوم واحد.\nلو فعلاً واقف: قلل 100–150 سعرة، أو زود خطواتك 2000 خطوة، أو زود يوم كارديو خفيف."},
+{k:["وقت الأكل","بعد التمرين","anabolic window","نافذة"],a:"نافذة الأنانبوليك مش 30 دقيقة زي ما بيقولوا؛ هي تقريبًا 4–6 ساعات.\nالمهم إجمالي بروتين اليوم. لو مرتاح، كول خلال ساعة من التمرين: بروتين 30–40 جم + كارب 40–60 جم."},
+{k:["كارديو","أيروبيك","جري","مشي","cardio"],a:"الكارديو أداة مش أساس. خليه 2–3 مرات × 20–30 دقيقة مشي سريع أو عجلة، بعد الحديد أو في يوم منفصل.\nأكتر من 4 ساعات كارديو أسبوعيًا مع دايت قاسي = خسارة عضل ومفاصل تعبانة."},
+{k:["راحة بين السِت","بين المجموعات","rest"],a:"الراحة بين السِتات:\n• تضخيم: 60–90 ثانية\n• قوة: 2–3 دقايق\n• تمارين كبيرة (سكوات/ديدليفت): 2–3 دقايق\nالراحة القليلة أوي بتقلل الأوزان وبالتالي الحجم الكلي للتمرين."},
+{k:["عدد التكرارات","سِتات","مجموعات","reps","sets"],a:"القاعدة العملية: 10–20 سِت فعّالة لكل عضلة في الأسبوع.\nتكرارات 6–12 للتضخيم، 3–6 للقوة، 12–20 للتحمل.\nالمهم توصل لقرب من الإجهاد (0–3 تكرارات احتياطية) وتزود الحمل مع الوقت."},
+{k:["تقدم","progressive overload","الحمل"],a:"التقدم مش لازم وزن أكتر كل مرة. ممكن: تكرار زيادة، سِت زيادة، راحة أقل، حركة أبطأ، أو فورم أحسن.\nسجّل كل تمرين في التطبيق، وقارن بنفسك من 4 أسابيع فاتوا."},
+{k:["شد عضلي","وجع بعد التمرين","doms","soreness","مرضعة"],a:"الوجع بعد 24–48 ساعة طبيعي ومش مقياس للنتيجة.\nلو الوجع شديد ومفيش قوة: نام، كل بروتين، اشرب مياه، وحرك خفيف.\nلو ألم حاد في مفصل أو شد في عضلة وقت الحركة → وقف واستشير دكتور."},
+{k:["نوم","sleep","ساعات النوم"],a:"النوم هو الستيرويد الطبيعي: 7–9 ساعات.\nأقل من 6 ساعات = كورتيزول أعلى، شهية أعلى للسكريات، وقوة أقل في التمرين.\nحاول تنام في نفس الوقت، وابعد الموبايل ساعة قبل النوم."},
+{k:["كرياتين","creatine"],a:"الكرياتين مونوهيدرات 3–5 جرام يوميًا، أي وقت، مش لازم تحميل.\nبيزود القوة والحجم والمياه داخل العضلة. آمن على الكلى السليمة.\nلو بتشرب قهوة كتير أو عندك مشاكل كلى، استشير دكتور الأول."},
+{k:["واي","whey","بروتين باودر"],a:"الواي بروتين مجرد طعام سريع، مش سحر.\nسكوب = 24–30 جم بروتين. خده لو مش قادر توصل بروتينك من الأكل.\nالأكل الحقيقي أفضل للشبع والفيتامينات، والواي أسهل وأسرع بعد التمرين."},
+{k:["كافيين","قهوة","caffeine","pre workout"],a:"كافيين 3–6 مجم لكل كيلو قبل التمرين بـ30–45 دقيقة = تركيز وقوة أعلى.\n75 كيلو → 225–450 مجم (2–4 أكواب قهوة).\nمتاخدهوش بعد العصر عشان النوم، وقلل لو عندك ضربات قلب سريعة أو ضغط."},
+{k:["مياه","ماء","water","شرب"],a:"اشرب 30–40 مل لكل كيلو من وزنك يوميًا، وأكتر في يوم التمرين.\n75 كيلو → 2.5–3 لتر. اللون الفاتح للبول = ترطيب كويس.\nالجفاف 2% بيقلل القوة 10% تقريبًا."},
+{k:["صيام","رمضان","fasting","صايم"],a:"في الصيام: وجبتين–تلاتة، ركّز على البروتين (40–50 جم في الوجبة) والكارب المعقد والمياه.\nالتمرين أحسن قبل الفطار بساعة أو بعد الفطار بساعتين.\nمتقللش السعرات أوي في رمضان عشان متخسرش عضل."},
+{k:["دهون البطن","الكرش","belly","البطن"],a:"مفيش تمرين بيحرق دهون مكان معين. كرانش بيقوي عضلة مش بيشيل الكرش.\nالدهون بتنزل بعجز سعرات عام، والبطن آخر مكان بيروح فيه عند معظم الناس.\nاستمر على عجز + حديد + خطوات يومية 8–10 آلاف."},
+{k:["نحيف","رفيع","صعب أزود","hardgainer"],a:"لو رفيع وبتزود بصعوبة: زود 300–500 سعرة فوق احتياجك، 3–4 وجبات كبيرة، مشروبات سعرات (لبن + شوفان + زبدة فول سوداني).\nمتبصش على الميزان يوميًا؛ قيس وزنك مرة في الأسبوع.\nالحديد 3–4 مرات أسبوعيًا مع تقدم في الأوزان."},
+{k:["فورم السكوات","سكوات","squat","طريقة السكوات"],a:"السكوات: البار على أعلى الظهر، القدمين بعرض الكتف، الصدر مرفوع، انزل بالحوض لورا لحد ما الفخذ يوازي الأرض، الرُكب في اتجاه أصابع القدم، واطلع بدفع الأرض.\nابدأ بوزن خفيف واتفرج على فيديو التمرين جوه التطبيق قبل ما تزود."},
+{k:["فورم البنش","بنش","bench","طريقة البنش"],a:"البنش: كتافك مضمومة لورا ومسحوبة لتحت، القدمين ثابتين، البار ينزل على منتصف الصدر بتحكم، الكوع 45–70 درجة، واطلع بالبار لفوق وورا شوية.\nمتنزلش البار على رقبتك، ودايمًا استخدم قفل الأمان لو لوحدك."},
+{k:["فورم الديدليفت","ديدليفت","deadlift"],a:"الديدليفت: البار فوق وسط القدم، ظهرك مستقيم، صدرك مرفوع، خد نفس واشد، واطلع بدفع الأرض مش بشد الظهر.\nالبار يفضل قريب من جسمك طول الحركة. لو ظهرك بيتقوس، الوزن كبير."},
+{k:["تسخين","warm up","قبل التمرين"],a:"تسخين 5–8 دقايق: مشي/عجلة خفيف + تحريك مفاصل + سِت خفيف من أول تمرين.\nمتعملش تمطيط ساكن طويل قبل الحديد؛ بيسحب من قوتك. التمطيط بعد التمرين أو في يوم راحة."},
+{k:["تمطيط","stretch","مرونة"],a:"التمطيط 5–10 دقايق بعد التمرين أو في يوم راحة، 30 ثانية لكل عضلة.\nمش بيحرق دهون ومش بيمنع الوجع، بس بيحسن المرونة والراحة النفسية."},
+{k:["ألم","إصابة","injury","وجع في المفصل"],a:"ألم حاد، تورم، صوت طقطقة مع وجع، أو ألم بيمنعك تنام = وقف التمرين ده واستشير دكتور أو أخصائي علاج طبيعي.\nالألم العضلي الخفيف بعد التمرين حاجة تانية. متكملش على ألم مفصل."},
+{k:["تقسيم التمرين","split","كم يوم","برنامج"],a:"أنسب تقسيم لمعظم الناس: 3–4 أيام حديد في الأسبوع.\n• مبتدئ: فُل بودي 3 مرات\n• متوسط: علوي/سفلي 4 مرات أو دفع/سحب/أرجل\nكل عضلة مرتين في الأسبوع أفضل من مرة واحدة."},
+{k:["كل يوم","يوميًا","overtraining","إفراط"],a:"التمرين كل يوم بنفس العضلة مش هيزود نتيجة، هيزود إجهاد.\n48 ساعة راحة للعضلة قبل ما تدربها تاني. 5–6 أيام تمرين أسبوعيًا كفاية جدًا لو التغذية والنوم كويسين."},
+{k:["الفشل العضلي","failure","لحد ما أعجز"],a:"مش لازم توصل للفشل في كل سِت. خلي الفشل في آخر سِت من آخر تمرين للعضلة.\nالفشل المتكرر بيزود الإجهاد ويطول الاستشفاء من غير فايدة إضافية."},
+{k:["كارب بالليل","نشويات بالليل","carbs at night"],a:"الكارب بالليل مش بيخليك تخن. المهم إجمالي السعرات في اليوم.\nالكارب بالليل ممكن يساعد نومك لو بتنام متأخر. وزّع كاربك حوالين التمرين لو تحب."},
+{k:["وجبة مفتوحة","cheat meal","فري"],a:"وجبة مفتوحة واحدة في الأسبوع مش هتخرب حاجة لو إجمالي الأسبوع في السليم.\nالأحسن تكون في يوم تمرين، وترجع لنظامك في الوجبة اللي بعدها من غير إحساس بالذنب."},
+{k:["سكر","حلويات","sugar"],a:"السكر مش سُم؛ هو سعرات فاضية. المشكلة في الكمية.\nسيب لنفسك 10–15% من سعراتك اليوم للحلويات لو بتحبها، والباقي أكل حقيقي فيه بروتين وألياف."},
+{k:["ملح","صوديوم","salt"],a:"ملح 3–5 جرام في اليوم كافي. الملح الزيادة بيحبس مياه وبيبان في الميزان مش دهون.\nلو بتتورم أو ضغطك عالي، قلل المصنعات والشيبسي والمخللات."},
+{k:["بيض","كوليسترول","egg"],a:"البيض آمن لمعظم الناس، 2–3 بيضات في اليوم مش مشكلة.\nكل البيضة 6–7 جرام بروتين ودهون صحية. اللي عنده كوليسترول عالي أو سكر يستشير دكتوره."},
+{k:["دهون","fat","زيت"],a:"الدهون 20–30% من سعراتك اليوميًا، وأهمها زيت زيتون، مكسرات، أفوكادو، سمك.\nالدهون ضرورية للهرمونات وفيتامين D. الدهون أقل من 15% بتضر التستوستيرون."},
+{k:["ألياف","fiber","خضار"],a:"ألياف 25–35 جرام يوميًا: خضار، فاكهة، شوفان، بقوليات.\nبتشبع، بتنظم الهضم، وبتقلل امتصاص السكر. زوّدها بالتدريج واشرب مياه كفاية."},
+{k:["مكملات","supplements","فيتامين"],a:"المكملات اللي ليها دليل: كرياتين، واي/بروتين، فيتامين D لو ناقص، أوميجا 3، كافيين.\nالباقي فلوس على الأرض. الأكل والنوم والتمرين = 90% من النتيجة."},
+{k:["حرق الدهون","fat burner","حرق"],a:"مفيش مكمل بيحرق دهون فعلاً. اللي بيحرق = عجز سعرات + حركة يومية + عضل أكتر.\nمنتجات الحرق أغلبها كافيين وأعشاب، وبعضها خطر على القلب."},
+{k:["تمرين في البيت","home workout","بيت"],a:"في البيت: ضغط، سكوات بوزن الجسم، لانجز، بلانك، عقلة على باب، وحبل مقاومة.\n3–4 دوائر × 10–15 تكرار، 3 مرات أسبوعيًا، وزوّد الصعوبة (بُطء، تكرار، وضع أصعب).\nهتبني شكل كويس، لكن أوزان الجيم أسرع في زيادة العضل."},
+{k:["بروتين في الوجبة","توزيع البروتين","protein per meal"],a:"أفضل توزيع: 3–4 وجبات، كل وجبة 30–45 جرام بروتين.\nالجسم بيستفيد من جرعات متوسطة موزعة أكتر من جرعة واحدة كبيرة (إلا لو صايم)."},
+{k:["راحة","يوم راحة","rest day"],a:"يوم الراحة مش يوم خمول: مشي، تحريك، نوم كويس، وأكل فيه بروتين.\nالعضلة بتتبني في الراحة مش في التمرين. 2–3 أيام راحة في الأسبوع طبيعي."},
+{k:["سعرات","calories","كم سعرة","احتياجي"],a:"احتياجك اليومي = BMR × معامل النشاط.\nBMR (ميفلين): 10×الوزن + 6.25×الطول − 5×العمر + 5 (راجل) أو −161 (ست).\nمعامل النشاط: 1.2 قاعد، 1.375 خفيف، 1.55 متوسط، 1.725 عالي.\nافتح شاشة الحاسبة في التطبيق وهتحسبها لك بالظبط."},
+{k:["ماكروز","macros","توزيع السعرات"],a:"توزيع عملي: بروتين 1.8–2.2 جم/كجم، دهون 20–30% من السعرات، والباقي كارب.\nمثال 75 كيلو على 2200 سعرة: بروتين 150 جم (600 سعرة) + دهون 65 جم (585) + كارب 250 جم (1000)."}
+];
+const COACH_SUGGEST=["كم بروتين أحتاج؟","أعمل إيه عشان أخس؟","إيه أحسن تقسيم تمرين؟","الكرياتين إزاي أستخدمه؟","الوزن واقف ليه؟","إيه الفرق بين التضخيم والتنشيف؟"];
+</script>
+<script>
+/* ================= Amer Fit — app ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+const num=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+const dec=n=>{const v=Math.round((Number(n)||0)*10)/10;return v%1?v.toFixed(1):String(v)};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dkey(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function pkey(k){const p=String(k).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
+const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dLabel(k){const t=dkey(),y=dkey(new Date(Date.now()-864e5));if(k===t)return 'النهاردة';if(k===y)return 'إمبارح';const d=pkey(k);return d.getDate()+' '+MON[d.getMonth()]}
+function dLong(k){const d=pkey(k);return DAYN[d.getDay()]+' · '+d.getDate()+' '+MON[d.getMonth()]}
+function ago(k){if(!k)return 'لسه متعملش';const diff=Math.round((pkey(dkey())-pkey(k))/864e5);if(diff<=0)return 'النهاردة';if(diff===1)return 'إمبارح';if(diff<7)return 'من '+diff+' أيام';return dLabel(k)}
+
+/* ---------- icons ---------- */
+const I={
+dumb:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>',
+food:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a3 3 0 0 0 3 3v7M10 3v6M4 3v6a3 3 0 0 0 3 3M17 3c-1.7 1.5-2.5 4-2.5 6.5S15.3 14 17 14s2.5-2 2.5-4.5S18.7 4.5 17 3v18"/></svg>',
+calc:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>',
+bot:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M8.5 12h.01M15.5 12h.01M9.5 16h5"/></svg>',
+chart:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-7"/></svg>',
+plus:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+check:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+play:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+cam:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-1l.5-.8A1.5 1.5 0 0 1 10.2 3h3.6a1.5 1.5 0 0 1 1.3.7l.5.8a2 2 0 0 0 1.7 1h1.2A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+label:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h9l7 7-9 9-7-7z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>',
+trash:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>',
+left:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+x:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+search:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',
+flame:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.7-3 1.5-4 .3 1.2 1 2 2 2.3C10.2 8 11 5.5 12 3z"/></svg>',
+water:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 9.5 12 3 12 3z"/></svg>'
+};
+
+/* ---------- state ---------- */
+const SKEY='akfit.v1';
+const PROFILE0={sex:'m',age:24,height:175,weight:75,act:1.5,goal:'cut',cal:2200,p:150,c:220,f:65,water:2500};
+const MEALS=[['breakfast','الفطار','☀️'],['lunch','الغدا','🍽️'],['dinner','العشا','🌙'],['snack','سناك','🍎']];
+function seedWorkout(name,exs){return {id:uid(),name,ex:exs.map(e=>({exId:e[0],sets:e[1],reps:e[2]})),last:null,count:0}}
+function seed(){
+  return {v:1,profile:{...PROFILE0},workouts:[
+    seedWorkout('كتف + ذراع A',[[567,3,10],[348,3,12],[256,3,12],[91,3,10],[272,3,12],[1900,3,12],[660,3,12],[222,3,15],[572,3,12]]),
+    seedWorkout('أرجل + بطن',[[615,4,8],[371,3,12],[507,3,10],[365,3,12],[622,4,15],[294,3,10],[plankId(),3,1]]),
+    seedWorkout('صدر + ظهر B',[[73,4,8],[537,3,10],[238,3,12],[355,3,10],[1117,3,10],[83,3,10],[475,3,8],[1922,3,12]]),
+    seedWorkout('كتف + ذراع B + بطن',[[566,3,10],[1744,3,15],[82,3,15],[465,3,10],[275,3,12],[1480,3,10],[803,3,12],[pushupId(),3,15],[crunchId(),3,20]])
+  ],log:{},sessions:[],chat:[],weights:[],active:null,custom:[],settings:{key:''}};
+}
+function plankId(){return 'plank'} function pushupId(){return 'pushup'} function crunchId(){return 'crunch'}
+function load(){try{const r=JSON.parse(localStorage.getItem(SKEY));if(!r||r.v!==1)return seed();return Object.assign(seed(),r)}catch(e){return seed()}}
+let S=load();
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){console.warn(e)}}
+const EXB={}; EXERCISES.forEach(e=>EXB[e.id]=e);
+const exOf=id=>EXB[id]||{id,ar:'تمرين',en:'',grp:'',v:null};
+
+/* ---------- maths ---------- */
+function bmr(p){const base=10*p.weight+6.25*p.height-5*p.age;return p.sex==='m'?base+5:base-161}
+function tdee(p){return Math.round(bmr(p)*p.act)}
+function suggestTargets(p){const t=tdee(p);let cal=t;
+  if(p.goal==='cut')cal=Math.round(t-450); if(p.goal==='bulk')cal=Math.round(t+300);
+  const pgr=Math.round(p.weight*(p.goal==='cut'?2.1:1.8));
+  const fgr=Math.round(cal*0.27/9);
+  const cgr=Math.max(0,Math.round((cal-pgr*4-fgr*9)/4));
+  return {cal,p:pgr,c:cgr,f:fgr};}
+function dayLog(d){return S.log[d]||[]}
+function totals(items){const t={cal:0,p:0,c:0,f:0};items.forEach(i=>{t.cal+=i.cal;t.p+=i.p;t.c+=i.c;t.f+=i.f});return t}
+function sessionVolume(s){let v=0;Object.values(s.entries).forEach(sets=>sets.forEach(x=>{if(x.done)v+=(x.w||0)*(x.r||0)}));return v}
+function sessionSets(s){let n=0;Object.values(s.entries).forEach(sets=>sets.forEach(x=>{if(x.done)n++}));return n}
+function streak(){const days=new Set(S.sessions.map(s=>s.date));let n=0;const d=new Date();
+  if(!days.has(dkey(d)))d.setDate(d.getDate()-1);
+  while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---------- chrome ---------- */
+const TABS=[['train','التمرين',I.dumb],['food','الأكل',I.food],['calc','الحاسبة',I.calc],['coach','المدرب',I.bot],['progress','تقدمي',I.chart]];
+function paintChrome(){
+  $('#logoMark').innerHTML=I.dumb;
+  const st=streak();
+  $('#streakChip').innerHTML=I.flame+'<span>'+(st?st+' يوم':'ابدأ')+'</span>';
+  $('#tabs').innerHTML=TABS.map(([r,l,ic])=>{
+    const on=location.hash.replace(/^#\/?/,'').split('/')[0]===r;
+    return '<button class="tab'+(on?' on':'')+'" data-act="go" data-to="'+r+'">'+ic+'<span>'+l+'</span></button>'}).join('');
+}
+
+/* ---------- router ---------- */
+function render(){
+  const h=location.hash.replace(/^#\/?/,'');
+  const [route,arg,arg2]=h.split('/');
+  const V={train:vTrain,food:vFood,calc:vCalc,coach:vCoach,progress:vProgress,workout:vWorkout,exercise:vExercise,more:vMore};
+  const fn=V[route]||vTrain;
+  $('#app').innerHTML='<div class="view">'+fn(arg,arg2)+'</div>';
+  paintChrome();
+  window.scrollTo({top:0});
+  if(route==='coach'){const c=$('#chatBox');if(c)c.scrollTop=c.scrollHeight}
+}
+window.addEventListener('hashchange',render);
+
+/* ---------- shared bits ---------- */
+function ring(pct,color,size,sw){size=size||66;sw=sw||7;const r=(size-sw)/2,c=2*Math.PI*r;
+  const off=c*(1-Math.min(1,Math.max(0,pct||0)));
+  return '<svg width="'+size+'" height="'+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="#12301f" stroke-width="'+sw+'" fill="none"/>'+
+  '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="'+color+'" stroke-width="'+sw+'" fill="none" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" style="transition:stroke-dashoffset .6s ease"/></svg>';}
+function statBox(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'}
+function sheet(html){closeSheet();const d=document.createElement('div');d.id='modalRoot';
+  d.innerHTML='<div class="backdrop" data-act="closeSheet"></div><div class="sheet"><div class="handle"></div>'+html+'</div>';
+  document.body.appendChild(d);}
+function closeSheet(){const m=$('#modalRoot');if(m)m.remove()}
+function toast(msg){const t=document.createElement('div');t.textContent=msg;
+  t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:90;background:#12301f;border:1px solid #2b6a45;color:#d9ffe8;padding:10px 16px;border-radius:12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+  document.body.appendChild(t);setTimeout(()=>t.remove(),1900);}
+
+/* ================= VIEWS ================= */
+function vTrain(){
+  const week=weekSessions();
+  const today=dkey();
+  const next=[...S.workouts].sort((a,b)=>(a.last||'0').localeCompare(b.last||'0'))[0];
+  const activeBanner=S.active?('<div class="card tap" data-act="resume" style="border-color:rgba(255,184,77,.45);background:linear-gradient(160deg,#2a2110,#1a1509)">'+
+      '<div class="between"><div class="row"><div class="tile" style="background:rgba(255,184,77,.14);border-color:rgba(255,184,77,.3);color:var(--warn)">'+I.dumb+'</div>'+
+      '<div><b>فيه تمرين شغال</b><div class="small muted">'+esc(S.active.name)+' — اضغط تكمل</div></div></div><span class="badge warn">مكمل</span></div></div>'):'';
+  return '<h1>تمرين النهاردة</h1>'+
+  '<div class="hero">'+
+    '<div class="between"><div><div class="tiny muted">'+dLong(today)+'</div>'+
+    '<div style="font-size:19px;font-weight:800;margin:4px 0 2px">'+(next?esc(next.name):'ابدأ أول تمرين')+'</div>'+
+    '<div class="small muted">'+(next?(next.ex.length+' تمرين · '+next.ex.reduce((a,e)=>a+e.sets,0)+' سِت'):'ضيف تمرين من تحت')+'</div></div>'+
+    '<div style="text-align:center"><div style="position:relative;display:grid;place-items:center">'+ring(week.target?week.done/week.target:0,'#25e06a',70,8)+'<div style="position:absolute;font-weight:800;font-size:14px">'+week.done+'/'+week.target+'</div></div><div class="tiny muted" style="margin-top:4px">تمرين الأسبوع</div></div>'+
+    '</div>'+
+    '<div style="margin-top:12px">'+(next?'<button class="btn primary wide" data-act="start" data-id="'+next.id+'">'+I.play+' ابدأ التمرين</button>':'')+'</div>'+
+  '</div>'+
+  activeBanner+
+  '<div class="stats" style="margin-top:12px">'+
+    statBox(num(week.volume),'كيلو مرفوع')+statBox(week.sets,'سِت الأسبوع')+statBox(num(S.sessions.length),'تمرين مكتمل')+
+  '</div>'+
+  '<h1 style="margin-top:20px">تماريني</h1>'+
+  '<div class="list">'+S.workouts.map(w=>{
+    const done=w.last&&w.last===today;
+    return '<div class="card tap" data-act="open" data-id="'+w.id+'">'+
+      '<div class="between"><div class="row">'+
+        '<div class="tile">'+I.dumb+'</div>'+
+        '<div class="grow"><div class="row" style="gap:6px"><b class="ellip">'+esc(w.name)+'</b>'+(done?'<span class="badge ok">'+I.check+' خلص النهاردة</span>':'')+'</div>'+
+        '<div class="small muted">'+w.ex.length+' تمرين · '+w.ex.reduce((a,e)=>a+e.sets,0)+' سِت</div>'+
+        '<div class="tiny muted">آخر مرة: '+ago(w.last)+'</div></div>'+
+      '</div><div style="color:#3f6b53">'+I.left+'</div></div></div>'}).join('')+
+  '</div>'+
+  '<button class="btn ghost wide" style="margin-top:12px" data-act="newWorkout">'+I.plus+' ضيف تمرين جديد</button>';
+}
+function weekSessions(){const now=new Date();const day=(now.getDay()+1)%7;const start=new Date(now);start.setDate(now.getDate()-day);start.setHours(0,0,0,0);
+  const list=S.sessions.filter(s=>pkey(s.date)>=start);
+  return {done:list.length,target:4,volume:list.reduce((a,s)=>a+s.volume,0),sets:list.reduce((a,s)=>a+s.sets,0)}}
+
+function vWorkout(id){
+  const w=S.workouts.find(x=>x.id===id); if(!w)return '<h1>التمرين مش موجود</h1>';
+  const act=S.active&&S.active.workoutId===w.id?S.active:null;
+  return '<div class="row" style="margin:8px 0 12px"><button class="btn icon dark" data-act="go" data-to="train">'+I.left+'</button>'+
+    '<div class="grow"><div style="font-weight:800;font-size:17px">'+esc(w.name)+'</div><div class="tiny muted">'+w.ex.length+' تمرين · آخر مرة '+ago(w.last)+'</div></div>'+
+    '<button class="btn icon dark" data-act="delWorkout" data-id="'+w.id+'">'+I.trash+'</button></div>'+
+    (act?'<div class="card" style="border-color:rgba(37,224,106,.35);margin-bottom:12px"><div class="between"><b>التمرين شغال</b><span class="badge ok">'+sessionSets(act)+' سِت خلصت</span></div><button class="btn primary wide" style="margin-top:10px" data-act="finish">إنهاء التمرين وحفظه</button></div>':'')+
+    '<div class="list">'+w.ex.map(e=>{
+      const ex=exOf(e.exId);
+      const last=lastFor(e.exId);
+      return '<div class="li tap" data-act="openEx" data-w="'+w.id+'" data-ex="'+e.exId+'">'+
+        '<div class="tile sm">'+I.dumb+'</div>'+
+        '<div class="grow"><b class="small">'+esc(ex.ar)+'</b><div class="tiny muted">'+e.sets+' × '+e.reps+' · '+esc(ex.grp)+(last?' · آخر مرة '+last:'')+'</div></div>'+
+        (ex.v?'<span class="badge mut">'+I.play+' فيديو</span>':'')+
+      '</div>'}).join('')+'</div>'+
+    '<button class="btn ghost wide" style="margin-top:12px" data-act="addExTo" data-id="'+w.id+'">'+I.plus+' ضيف تمرين للتشكيلة</button>';
+}
+function lastFor(exId){const past=S.sessions.filter(s=>s.entries[exId]);
+  if(!past.length)return null;const s=past[past.length-1];
+  const sets=s.entries[exId].filter(x=>x.done);if(!sets.length)return null;
+  const top=sets.reduce((a,b)=>((b.w||0)>(a.w||0)?b:a),sets[0]);
+  return (top.w?top.w+'كجم × '+top.r:'')+' · '+dLabel(s.date)}
+
+function vExercise(wid,exId){
+  const ex=exOf(exId);
+  const w=S.workouts.find(x=>x.id===wid);
+  if(!S.active||S.active.workoutId!==wid){start(wid)}
+  if(S.active&&!S.active.entries[exId]){var we=(S.workouts.find(x=>x.id===wid)||{ex:[]}).ex.find(x=>x.exId===exId)||{sets:3,reps:10};
+    S.active.entries[exId]=Array.from({length:we.sets},function(){return {w:0,r:we.reps,done:false}});save()}
+  const sets=(S.active&&S.active.entries[exId])||[];
+  const prev=prevSets(exId);
+  return '<div class="row" style="margin:8px 0 12px"><button class="btn icon dark" data-act="open" data-id="'+wid+'">'+I.left+'</button>'+
+    '<div class="grow"><div style="font-weight:800;font-size:17px">'+esc(ex.ar)+'</div><div class="tiny muted">'+esc(ex.en)+' · '+esc(ex.grp)+'</div></div></div>'+
+    (ex.v?'<button class="btn ghost wide" style="margin-bottom:12px" data-act="video" data-ex="'+exId+'">'+I.play+' شاهد طريقة التمرين (فيديو جوه التطبيق)</button>':'')+
+    '<div class="card"><div class="between" style="margin-bottom:10px"><b>السِتات</b><span class="tiny muted">'+(prev?'آخر مرة: '+prev:'أول مرة')+'</span></div>'+
+      '<div class="set" style="color:var(--muted);font-size:11.5px"><div class="n">#</div><div style="text-align:center">الوزن (كجم)</div><div style="text-align:center">تكرارات</div><div></div></div>'+
+      sets.map((s,i)=>'<div class="set'+(s.done?' done':'')+'"><div class="n">'+(i+1)+'</div>'+
+        '<input type="number" inputmode="decimal" value="'+(s.w||'')+'" placeholder="0" data-on="setVal" data-ex="'+exId+'" data-i="'+i+'" data-f="w">'+
+        '<input type="number" inputmode="numeric" value="'+(s.r||'')+'" placeholder="0" data-on="setVal" data-ex="'+exId+'" data-i="'+i+'" data-f="r">'+
+        '<button class="chk'+(s.done?' on':'')+'" data-act="toggleSet" data-ex="'+exId+'" data-i="'+i+'">'+(s.done?I.check:'')+'</button></div>').join('')+
+      '<div class="row" style="gap:8px;margin-top:6px"><button class="btn dark sm grow" data-act="addSet" data-ex="'+exId+'">'+I.plus+' سِت</button>'+
+      '<button class="btn dark sm" data-act="delSet" data-ex="'+exId+'">حذف آخر سِت</button></div>'+
+    '</div>'+
+    '<div class="card" style="margin-top:12px"><div class="tiny muted">تاريخ التمرين</div>'+
+      (histFor(exId).length?'<table class="min">'+histFor(exId).map(h=>'<tr><td>'+dLabel(h.date)+'</td><td>'+h.best+'</td></tr>').join('')+'</table>':'<div class="small muted">لسه مفيش سجل للتمرين ده.</div>')+
+    '</div>'+
+    '<button class="btn primary wide" style="margin-top:12px" data-act="finish">إنهاء التمرين وحفظه</button>';
+}
+function prevSets(exId){const past=S.sessions.filter(s=>s.entries[exId]);if(!past.length)return '';
+  const s=past[past.length-1];const sets=s.entries[exId].filter(x=>x.done);
+  if(!sets.length)return '';
+  return sets.map(x=>(x.w||0)+'×'+x.r).join(' / ')}
+function histFor(exId){const out=[];S.sessions.forEach(s=>{const e=s.entries[exId];if(!e)return;const d=e.filter(x=>x.done);if(!d.length)return;
+  const best=d.reduce((a,b)=>((b.w||0)>(a.w||0)?b:a),d[0]);out.push({date:s.date,best:(best.w||0)+' كجم × '+best.r+' ('+d.length+' سِت)'})});
+  return out.slice(-6).reverse()}
+
+/* ---- food ---- */
+let FDATE=dkey();
+function vFood(){
+  const items=dayLog(FDATE), t=totals(items), P=S.profile;
+  const wtr=(S.water&&S.water[FDATE])||0;
+  const rem=P.cal-t.cal;
+  return '<div class="between" style="margin:10px 0 8px"><button class="btn icon dark" data-act="fday" data-d="-1">'+I.left+'</button>'+
+    '<div style="text-align:center"><div style="font-weight:800">'+dLong(FDATE)+'</div><div class="tiny muted">'+(FDATE===dkey()?'النهاردة':'سجل')+'</div></div>'+
+    '<button class="btn icon dark" data-act="fday" data-d="1"'+(FDATE>=dkey()?' disabled':'')+'>'+I.left.replace('<path d="M15 5l-7 7 7 7"/>','<path d="M9 5l7 7-7 7"/>')+'</button></div>'+
+  '<div class="card">'+
+    '<div class="between"><div><div class="tiny muted">سعرات النهاردة</div><div style="font-size:26px;font-weight:800;line-height:1.2">'+num(t.cal)+'<span class="small muted" style="font-weight:500"> / '+num(P.cal)+'</span></div>'+
+    '<div class="small '+(rem>=0?'muted':'')+'" style="color:'+(rem>=0?'var(--acc2)':'var(--red)')+'">'+(rem>=0?'فاضل '+num(rem)+' سعرة':'زيادة '+num(-rem)+' سعرة')+'</div></div>'+
+    '<div style="position:relative;display:grid;place-items:center">'+ring(t.cal/P.cal,'#25e06a',78,9)+'<div style="position:absolute;font-weight:800;font-size:13px">'+Math.round(Math.min(100,t.cal/P.cal*100))+'%</div></div></div>'+
+    '<div class="rings" style="margin-top:12px">'+
+      macro('بروتين',t.p,P.p,'#25e06a')+macro('كارب',t.c,P.c,'#5ac8fa')+macro('دهون',t.f,P.f,'#ffb84d')+
+      '<div><div style="position:relative;display:grid;place-items:center">'+ring(t.cal?(t.p*4+t.c*4+t.f*9)/Math.max(1,t.cal):0,'#9df7bd',58,6)+'<div style="position:absolute;font-size:10px;font-weight:800">'+num(t.cal)+'</div></div><div class="ring-lbl">سعرات</div></div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="grid2" style="margin-top:12px">'+
+    '<button class="btn ghost" data-act="photoMeal">'+I.cam+' حلل وجبة بصورة</button>'+
+    '<button class="btn ghost" data-act="scanLabel">'+I.label+' اقرأ ملصق</button>'+
+  '</div>'+
+  MEALS.map(([k,label,emo])=>{
+    const mi=items.filter(i=>i.meal===k), mt=totals(mi);
+    return '<div class="meal-h"><b>'+emo+' '+label+'</b><span class="tiny muted">'+num(mt.cal)+' سعرة</span></div>'+
+      '<div class="list">'+mi.map(i=>'<div class="li"><div class="grow"><b class="small">'+esc(i.name)+'</b>'+
+        '<div class="tiny muted">'+i.grams+' جم · ب'+dec(i.p)+' ك'+dec(i.c)+' د'+dec(i.f)+'</div></div>'+
+        '<span class="small" style="font-weight:700">'+num(i.cal)+'</span>'+
+        '<button class="btn icon dark" data-act="delFood" data-id="'+i.id+'">'+I.x+'</button></div>').join('')+
+        '<button class="btn dark sm" data-act="addFood" data-meal="'+k+'">'+I.plus+' ضيف أكل</button>'+
+      '</div>';
+  }).join('')+
+  '<div class="card" style="margin-top:16px"><div class="between"><div><b class="small">المياه</b><div class="tiny muted">'+num(wtr)+' مل من '+num(P.water)+'</div></div>'+
+  '<button class="btn ghost sm" data-act="water">'+I.water+' + كوب</button></div>'+
+  '<div class="bar" style="margin-top:8px"><i style="width:'+Math.min(100,wtr/P.water*100)+'%"></i></div></div>';
+}
+function macro(l,v,t,c){return '<div><div style="position:relative;display:grid;place-items:center">'+ring(v/t,c,58,6)+
+  '<div style="position:absolute;font-size:10px;font-weight:800">'+Math.round(v)+'</div></div><div class="ring-lbl">'+l+' <span style="opacity:.7">'+Math.round(t)+'</span></div></div>'}
+
+/* ---- calc ---- */
+function vCalc(){
+  const p=S.profile, sug=suggestTargets(p), t=tdee(p);
+  return '<h1>الحاسبة</h1>'+
+  '<div class="card"><h2>بياناتك</h2>'+
+    '<div class="grid2"><div><label class="fl">النوع</label><select data-on="prof" data-f="sex"><option value="m"'+(p.sex==='m'?' selected':'')+'>راجل</option><option value="f"'+(p.sex==='f'?' selected':'')+'>ست</option></select></div>'+
+    '<div><label class="fl">العمر</label><input type="number" value="'+p.age+'" data-on="prof" data-f="age"></div></div>'+
+    '<div class="grid2"><div><label class="fl">الطول (سم)</label><input type="number" value="'+p.height+'" data-on="prof" data-f="height"></div>'+
+    '<div><label class="fl">الوزن (كجم)</label><input type="number" value="'+p.weight+'" data-on="prof" data-f="weight"></div></div>'+
+    '<label class="fl">النشاط</label><select data-on="prof" data-f="act">'+
+      [['1.2','قاعد — مكتب ومفيش حركة'],['1.375','خفيف — تمرين 1-3 أيام'],['1.55','متوسط — تمرين 3-5 أيام'],['1.725','عالي — تمرين 6-7 أيام']].map(o=>'<option value="'+o[0]+'"'+(String(p.act)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>'+
+    '<label class="fl">الهدف</label><div class="pill-row">'+
+      [['cut','تنشيف'],['maintain','ثبات'],['bulk','تضخيم']].map(o=>'<button class="pill'+(p.goal===o[0]?' on':'')+'" data-act="goal" data-g="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+
+  '</div>'+
+  '<div class="card"><div class="between"><h2 style="margin:0">احتياجك اليومي</h2><span class="badge ok">'+num(t)+' سعرة</span></div>'+
+    '<div class="small muted" style="margin-top:6px">BMR '+num(bmr(p))+' سعرة · TDEE '+num(t)+' سعرة (مع نشاطك)</div>'+
+    '<div class="divider"></div>'+
+    '<div class="stats">'+statBox(num(sug.cal),'سعرة هدف')+statBox(sug.p+'جم','بروتين')+statBox(sug.c+'جم','كارب')+'</div>'+
+    '<div class="stats" style="margin-top:8px">'+statBox(sug.f+'جم','دهون')+statBox(num(Math.round(sug.cal*7)),'سعرة/أسبوع')+statBox(p.goal==='cut'?'-450':(p.goal==='bulk'?'+300':'0'),'فرق يومي')+'</div>'+
+    '<button class="btn primary wide" style="margin-top:12px" data-act="applyTargets">خلّيها أهدافي</button>'+
+  '</div>'+
+  '<div class="card"><h2>حاسبة الأكل</h2><div class="row" style="gap:8px"><input id="calcFood" placeholder="اسم الأكل… مثال: فراخ" data-on="calcSearch"><span style="color:var(--muted)">'+I.search+'</span></div>'+
+    '<div id="calcRes" style="margin-top:8px"></div></div>'+
+  '<div class="card"><h2>بدائل الوجبات</h2><div class="small muted" style="margin-bottom:8px">اختار أكلة من سجل النهاردة وشوف بدائل قريبة منها في السعرات والبروتين.</div>'+
+    '<select data-on="altPick" id="altPick"><option value="">— اختار —</option>'+dayLog(FDATE).map(i=>'<option value="'+i.id+'">'+esc(i.name)+' — '+num(i.cal)+' سعرة</option>').join('')+'</select>'+
+    '<div id="altRes" style="margin-top:10px"></div></div>';
+}
+function foodMacros(f,g){const k=g/100;return {cal:Math.round(f[2]*k),p:+(f[3]*k).toFixed(1),c:+(f[4]*k).toFixed(1),f:+(f[5]*k).toFixed(1)}}
+function findFood(q){q=String(q||'').trim().toLowerCase();if(!q)return [];
+  return FOODS.map((f,i)=>({f,i})).filter(({f})=>f[0].includes(q)||f[1].toLowerCase().includes(q)).slice(0,20)}
+
+/* ---- coach ---- */
+function vCoach(){
+  const msgs=S.chat.slice(-40);
+  return '<h1>المدرب</h1>'+
+  '<div class="card" style="padding:12px"><div class="row"><div class="tile sm">'+I.bot+'</div><div class="grow"><b class="small">مدرب Amer Fit</b><div class="tiny muted">بيفهم بياناتك: سعراتك، تمرينك، وزنك</div></div></div></div>'+
+  '<div class="chat" id="chatBox" style="margin-top:12px;min-height:200px">'+
+    (msgs.length?msgs.map(m=>'<div class="msg '+(m.r==='me'?'me':'bot')+'">'+esc(m.t)+'</div>').join(''):'<div class="msg bot">أهلاً 👋 أنا مدربك. اسألني عن التمرين أو التغذية، أو قولي «إيه تمرين النهاردة؟»</div>')+
+  '</div>'+
+  '<div class="chips">'+COACH_SUGGEST.map(q=>'<button class="chipbtn" data-act="ask" data-q="'+esc(q)+'">'+q+'</button>').join('')+'</div>'+
+  '<div class="composer"><input id="coachIn" placeholder="اكتب سؤالك…" data-on="coachKey"><button class="btn primary" data-act="send">إرسال</button></div>';
+}
+function coachAnswer(q){
+  const s=q.trim(); const low=s.toLowerCase();
+  const items=dayLog(dkey()), t=totals(items), P=S.profile;
+  if(/تمرين النهاردة|أتمرن إيه|ايه تمرين/.test(s)){const n=[...S.workouts].sort((a,b)=>(a.last||'0').localeCompare(b.last||'0'))[0];
+    return n?('تمرين النهاردة المقترح: '+n.name+'\n'+n.ex.map(e=>'• '+exOf(e.exId).ar+' — '+e.sets+'×'+e.reps).join('\n')+'\nابدأه من شاشة التمرين.'):'مفيش تمارين محفوظة، ضيف تمرين الأول.'}
+  if(/فاضل|باقي|سعرات النهاردة|أكلت كام/.test(s)){return 'النهاردة: '+num(t.cal)+' من '+num(P.cal)+' سعرة.\nفاضل '+num(P.cal-t.cal)+' سعرة.\nبروتين '+dec(t.p)+'/'+P.p+' جم، كارب '+dec(t.c)+'/'+P.c+'، دهون '+dec(t.f)+'/'+P.f+'.'}
+  if(/وزني|وزن الجسم/.test(s)){const w=S.weights.slice(-1)[0];return 'وزنك المسجل: '+(w?w.kg+' كجم ('+dLabel(w.date)+')':P.weight+' كجم')+'.\nسجّل وزنك كل أسبوع من شاشة «تقدمي» عشان نتاابع الاتجاه مش الرقم اليومي.'}
+  if(/بروتين فاضل|كم بروتين فاضل/.test(s)){return 'فاضل لك '+Math.max(0,P.p-t.p)+' جم بروتين النهاردة.\nيعني مثلاً: '+(Math.max(0,Math.round((P.p-t.p)/26))||1)+' صدور فراخ (26 جم للصدر) أو '+(Math.max(1,Math.round((P.p-t.p)/6)))+' بياض بيض.'}
+  let best=null,score=0;
+  COACH.forEach(c=>{let sc=0;c.k.forEach(k=>{if(low.includes(k.toLowerCase()))sc+=k.length});if(sc>score){score=sc;best=c}});
+  if(best)return best.a;
+  return 'مش لاقي إجابة دقيقة للسؤال ده في مكتبتي.\nجرّب تسأل عن: البروتين، السعرات، التنشيف، التضخيم، تقسيم التمرين، الكرياتين، أو وجع العضلات.\nأو افتح «الحاسبة» وهتلاقي أرقامك جاهزة.';
+}
+async function cloudAnswer(q){
+  const key=(S.settings&&S.settings.key||'').trim(); if(!key)return null;
+  const ctx='أنت مدرب لياقة وتغذية. المستخدم: وزن '+S.profile.weight+' كجم، هدفه '+S.profile.goal+'، أهدافه اليومية '+S.profile.cal+' سعرة و'+S.profile.p+' جم بروتين. أكل النهاردة '+Math.round(totals(dayLog(dkey())).cal)+' سعرة. أجب بالعربي المصري بإيجاز وعملية.';
+  try{const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:ctx},{role:'user',content:q}],max_tokens:500})});
+    const j=await r.json();return (j.choices&&j.choices[0]&&j.choices[0].message.content)||null;
+  }catch(e){return null}
+}
+
+/* ---- progress ---- */
+function vProgress(){
+  const byWeek={};S.sessions.forEach(s=>{const d=pkey(s.date);const k=dkey(new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+1)%7)));byWeek[k]=(byWeek[k]||0)+s.volume});
+  const weeks=Object.keys(byWeek).sort().slice(-8);
+  const max=Math.max(1,...weeks.map(w=>byWeek[w]));
+  const ws=S.weights.slice(-20);
+  const best={};
+  S.sessions.forEach(function(s){
+    Object.keys(s.entries).forEach(function(id){
+      s.entries[id].forEach(function(x){
+        if(!x.done||!x.w)return;
+        const v=x.w*(1+x.r/30);
+        if(!best[id]||v>best[id].v)best[id]={v:v,w:x.w,r:x.r,date:s.date};
+      });
+    });
+  });
+  const bestArr=Object.entries(best).sort((a,b)=>b[1].v-a[1].v).slice(0,8);
+  return '<h1>تقدمي</h1>'+
+  '<div class="stats">'+statBox(num(S.sessions.length),'تمرين')+statBox(num(S.sessions.reduce((a,s)=>a+s.volume,0)),'كيلو إجمالي')+statBox(streak()+'','ستريك أيام')+'</div>'+
+  '<div class="card" style="margin-top:12px"><div class="between"><h2 style="margin:0">حجم التمرين أسبوعيًا</h2><span class="tiny muted">كجم</span></div>'+
+    (weeks.length?'<div class="row" style="align-items:flex-end;gap:8px;height:120px;margin-top:12px">'+weeks.map(w=>{
+      const h=Math.max(6,byWeek[w]/max*100);
+      return '<div style="flex:1;text-align:center"><div style="height:'+h+'px;background:linear-gradient(180deg,#2ef07a,#0f8f43);border-radius:8px 8px 4px 4px"></div><div class="tiny muted" style="margin-top:4px">'+dLabel(w).replace('النهاردة','هذا').slice(0,7)+'</div></div>'}).join('')+'</div>':'<div class="small muted" style="margin-top:8px">لسه مفيش تمارين مسجلة.</div>')+
+  '</div>'+
+  '<div class="card"><div class="between"><h2 style="margin:0">الوزن</h2><span class="tiny muted">'+(ws.length?dLabel(ws[ws.length-1].date):'')+'</span></div>'+
+    '<div class="row" style="gap:8px;margin-top:10px"><input id="wIn" type="number" inputmode="decimal" placeholder="الوزن بالكجم"><button class="btn ghost sm" data-act="logWeight">سجّل</button></div>'+
+    (ws.length?'<table class="min" style="margin-top:8px">'+ws.slice().reverse().map(w=>'<tr><td>'+dLabel(w.date)+'</td><td>'+w.kg+' كجم</td></tr>').join('')+'</table>':'<div class="small muted" style="margin-top:8px">سجّل وزنك مرة كل أسبوع.</div>')+
+  '</div>'+
+  '<div class="card"><h2>أقوى أوزانك</h2>'+(bestArr.length?'<table class="min">'+bestArr.map(([id,b])=>'<tr><td>'+esc(exOf(id).ar)+'</td><td>'+b.w+' كجم × '+b.r+'</td></tr>').join('')+'</table>':'<div class="small muted">لسه مفيش أوزان مسجلة.</div>')+'</div>'+
+  '<div class="card"><h2>بياناتك</h2><div class="small muted" style="margin-bottom:10px">كل حاجة محفوظة على جهازك. اعمل نسخة احتياطية في أي وقت.</div>'+
+    '<div class="grid2"><button class="btn dark sm" data-act="export">تصدير البيانات</button><button class="btn dark sm" data-act="import">استيراد</button></div>'+
+    '<div class="divider"></div><div class="tiny muted">مفتاح ذكاء اصطناعي اختياري (Groq) — لو حبيت المدرب يجاوب على أي سؤال مش موجود في مكتبته.</div>'+
+    '<input id="aiKey" style="margin-top:6px" placeholder="gsk_..." value="'+esc((S.settings&&S.settings.key)||'')+'" data-on="aiKey">'+
+    '<div class="divider"></div><div class="tiny muted">تطبيق Amer Fit — Eng Amer Karim. فيديوهات التمارين من wger.de بترخيص CC BY-SA.</div>'+
+    '<button class="btn dark sm" style="margin-top:10px;color:var(--red)" data-act="reset">مسح كل البيانات</button>'+
+  '</div>';
+}
+function vMore(){return vProgress()}
+/* ================= actions ================= */
+function lastTopWeight(exId){const past=S.sessions.filter(s=>s.entries[exId]);if(!past.length)return 0;
+  const sets=past[past.length-1].entries[exId].filter(x=>x.done&&x.w);return sets.length?Math.max.apply(null,sets.map(x=>x.w)):0}
+function start(wid){
+  const w=S.workouts.find(x=>x.id===wid); if(!w)return;
+  if(S.active&&S.active.workoutId===wid)return;
+  if(S.active&&!confirm('فيه تمرين تاني شغال. ألغيه وأبدأ «'+w.name+'»؟'))return;
+  const entries={};
+  w.ex.forEach(function(e){entries[e.exId]=Array.from({length:e.sets},function(){return {w:lastTopWeight(e.exId)||0,r:e.reps,done:false}})});
+  S.active={id:uid(),workoutId:wid,name:w.name,date:dkey(),startedAt:Date.now(),entries};
+  save();
+}
+function finishWorkout(){
+  if(!S.active){toast('مفيش تمرين شغال');return}
+  const a=S.active, sets=sessionSets(a);
+  if(!sets&&!confirm('مفيش سِت مكتملة. تحفظ التمرين برضه؟'))return;
+  S.sessions.push({id:a.id,workoutId:a.workoutId,name:a.name,date:a.date,entries:a.entries,volume:sessionVolume(a),sets:sets});
+  const w=S.workouts.find(x=>x.id===a.workoutId); if(w){w.last=a.date;w.count=(w.count||0)+1}
+  S.active=null; save(); toast('تم حفظ التمرين 💪'); location.hash='#/train';
+}
+function activeSets(exId){if(!S.active)return null;return S.active.entries[exId]||null}
+function ensureEntry(exId){if(!S.active)return;if(S.active.entries[exId])return;
+  S.active.entries[exId]=Array.from({length:3},function(){return {w:0,r:10,done:false}});save()}
+
+const ACT={
+  go:function(d){location.hash='#/'+d.to},
+  start:function(d){start(d.id);var w=S.workouts.find(x=>x.id===d.id);
+    if(!w||!w.ex.length){toast('ضيف تمارين للتشكيلة الأول');location.hash='#/workout/'+d.id;return}
+    location.hash='#/exercise/'+d.id+'/'+w.ex[0].exId},
+  resume:function(){var a=S.active;if(a)location.hash='#/workout/'+a.workoutId},
+  open:function(d){location.hash='#/workout/'+d.id},
+  openEx:function(d){if(!S.active||S.active.workoutId!==d.w)start(d.w);location.hash='#/exercise/'+d.w+'/'+d.ex},
+  closeSheet:function(){closeSheet()},
+  newWorkout:function(){
+    sheet('<h2>تمرين جديد</h2><label class="fl">اسم التمرين</label><input id="nwName" placeholder="مثال: صدر + ترايسبس">'+
+      '<button class="btn primary wide" style="margin-top:14px" data-act="createWorkout">إنشاء وضيف تمارين</button>');
+  },
+  createWorkout:function(){
+    var n=($('#nwName')||{}).value||''; if(!n.trim()){toast('اكتب اسم التمرين');return}
+    var w={id:uid(),name:n.trim(),ex:[],last:null,count:0}; S.workouts.push(w); save(); closeSheet();
+    location.hash='#/workout/'+w.id; render(); setTimeout(function(){ACT.addExTo({id:w.id})},200);
+  },
+  delWorkout:function(d){ if(!confirm('تحذف التمرين ده؟'))return; S.workouts=S.workouts.filter(w=>w.id!==d.id);
+    if(S.active&&S.active.workoutId===d.id)S.active=null; save(); location.hash='#/train'; render(); },
+  addExTo:function(d){ pickExerciseSheet(d.id) },
+  pickEx:function(d){ var w=S.workouts.find(x=>x.id===d.w); if(!w)return;
+    if(!w.ex.some(e=>e.exId===d.ex)){w.ex.push({exId:d.ex,sets:3,reps:10});save();toast('اتضاف: '+exOf(d.ex).ar)}
+    else toast('التمرين موجود بالفعل'); },
+  donePick:function(){ closeSheet(); render(); },
+  toggleSet:function(d){ var sets=activeSets(d.ex); if(!sets){ensureEntry(d.ex);sets=activeSets(d.ex);} if(!sets)return; var i=+d.i;
+    sets[i].done=!sets[i].done; if(sets[i].done&&!sets[i].r)sets[i].r=10; save(); render(); },
+  addSet:function(d){ var sets=activeSets(d.ex); if(!sets){ensureEntry(d.ex);sets=activeSets(d.ex);} if(!sets)return; var last=sets[sets.length-1]||{w:0,r:10};
+    sets.push({w:last.w,r:last.r,done:false}); save(); render(); },
+  delSet:function(d){ var sets=activeSets(d.ex); if(!sets||sets.length<2)return; sets.pop(); save(); render(); },
+  finish:function(){finishWorkout()},
+  video:function(d){ var ex=exOf(d.ex); if(!ex.v){toast('مفيش فيديو للتمرين ده');return}
+    sheet('<div class="between" style="margin-bottom:10px"><b>'+esc(ex.ar)+'</b><button class="btn icon dark" data-act="closeSheet">'+I.x+'</button></div>'+
+      '<video controls autoplay playsinline preload="metadata" src="'+ex.v+'"></video>'+
+      '<div class="tiny muted" style="margin-top:8px">'+esc(ex.en)+' · فيديو من منصة wger.de المفتوحة'+(ex.au?' — تصوير '+esc(ex.au):'')+(ex.lic?' — ترخيص '+esc(ex.lic):'')+'</div>'); },
+  fday:function(d){ var dt=pkey(FDATE); dt.setDate(dt.getDate()+(+d.d)); var k=dkey(dt);
+    if(k>dkey())return; FDATE=k; render(); },
+  water:function(){ S.water=S.water||{}; S.water[FDATE]=(S.water[FDATE]||0)+250; save(); render(); },
+  addFood:function(d){ foodSearchSheet(d.meal) },
+  delFood:function(d){ var arr=S.log[FDATE]||[]; S.log[FDATE]=arr.filter(i=>i.id!==d.id); save(); render(); },
+  photoMeal:function(){ photoSheet('meal') },
+  scanLabel:function(){ photoSheet('label') },
+  addAnalyzed:function(){ addAnalyzed() },
+  send:function(){ sendCoach(($('#coachIn')||{}).value||'') },
+  ask:function(d){ sendCoach(d.q) },
+  goal:function(d){ S.profile.goal=d.g; save(); render(); },
+  applyTargets:function(){ var s=suggestTargets(S.profile); S.profile.cal=s.cal;S.profile.p=s.p;S.profile.c=s.c;S.profile.f=s.f; save(); toast('اتحفظت كأهدافك اليومية'); render(); },
+  logWeight:function(){ var v=parseFloat(($('#wIn')||{}).value); if(!v||v<25||v>350){toast('اكتب وزن صحيح');return}
+    S.weights.push({date:dkey(),kg:v}); S.profile.weight=v; save(); toast('اتسجل الوزن'); render(); },
+  export:function(){ var b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}); var u=URL.createObjectURL(b);
+    var a=document.createElement('a'); a.href=u; a.download='amer-fit-'+dkey()+'.json'; a.click(); setTimeout(function(){URL.revokeObjectURL(u)},3000); },
+  import:function(){ var inp=document.createElement('input'); inp.type='file'; inp.accept='application/json';
+    inp.onchange=function(){ var f=inp.files[0]; if(!f)return; var r=new FileReader();
+      r.onload=function(){ try{ var o=JSON.parse(r.result); if(!o||!o.profile)throw 0; S=Object.assign(seed(),o); save(); toast('تم الاستيراد'); render(); }catch(e){ toast('الملف مش صالح') } };
+      r.readAsText(f); }; inp.click(); },
+  reset:function(){ if(!confirm('هتمسح كل بياناتك (تمارين، أكل، وزن). متأكد؟'))return; S=seed(); save(); FDATE=dkey(); render(); toast('اتمسحت البيانات'); }
+};
+
+/* ---- exercise picker ---- */
+function pickExerciseSheet(wid){
+  var groups=['الكل','صدر','ظهر','كتف','بايسبس','ترايسبس','أرجل','بطات','بطن','كارديو'];
+  sheet('<div class="between"><b>ضيف تمرين</b><button class="btn icon dark" data-act="closeSheet">'+I.x+'</button></div>'+
+    '<div style="margin-top:10px"><input id="exQ" placeholder="دور على تمرين…" data-on="exSearch"></div>'+
+    '<div class="pill-row" style="margin-top:8px">'+groups.map(function(g,i){return '<button class="pill'+(i===0?' on':'')+'" data-act="exGroup" data-g="'+g+'">'+g+'</button>'}).join('')+'</div>'+
+    '<div class="list" id="exList" style="margin-top:10px">'+EXERCISES.map(function(e){return exRow(e,wid)}).join('')+'</div>'+
+    '<input type="hidden" id="pickerW" value="'+wid+'">'+
+    '<button class="btn primary wide" style="margin-top:12px" data-act="donePick">خلصت</button>');
+}
+function exRow(e,wid){ var has=(S.workouts.find(w=>w.id===wid)||{ex:[]}).ex.some(x=>x.exId===e.id);
+  return '<div class="li"><div class="grow"><b class="small">'+esc(e.ar)+'</b><div class="tiny muted">'+esc(e.en)+' · '+esc(e.grp)+(e.v?' · فيديو':'')+'</div></div>'+
+    (has?'<span class="badge ok">'+I.check+'</span>':'<button class="btn ghost sm" data-act="pickEx" data-w="'+wid+'" data-ex="'+e.id+'">'+I.plus+'</button>')+'</div>';}
+
+/* ---- food search ---- */
+function foodSearchSheet(meal){
+  var all=FOODS.concat(S.custom||[]);
+  sheet('<div class="between"><b>ضيف أكل — '+mealName(meal)+'</b><button class="btn icon dark" data-act="closeSheet">'+I.x+'</button></div>'+
+    '<div style="margin-top:10px"><input id="fQ" placeholder="اسم الأكل بالعربي أو الإنجليزي…" data-on="foodSearch" data-meal="'+meal+'"></div>'+
+    '<div class="list" id="fList" style="margin-top:10px">'+all.slice(0,25).map(function(f,i){return foodRow(f,i,meal)}).join('')+'</div>');
+}
+function mealName(k){var m=MEALS.find(x=>x[0]===k);return m?m[1]:'وجبة'}
+function foodRow(f,i,meal){
+  return '<div class="li tap" data-act="pickFood" data-i="'+i+'" data-meal="'+meal+'"><div class="grow"><b class="small">'+esc(f[0])+'</b>'+
+    '<div class="tiny muted">'+f[2]+' سعرة / 100جم · ب'+f[3]+' ك'+f[4]+' د'+f[5]+'</div></div>'+
+    '<span class="badge mut">'+f[6]+'جم '+esc(f[7])+'</span></div>';}
+var QIDX=null;
+function qtySheet(idx,meal){
+  var f=FOODS.concat(S.custom||[])[idx]; if(!f)return;
+  sheet('<div class="between"><b>'+esc(f[0])+'</b><button class="btn icon dark" data-act="closeSheet">'+I.x+'</button></div>'+
+    '<div class="tiny muted" style="margin-top:4px">'+f[2]+' سعرة لكل 100 جم</div>'+
+    '<label class="fl">الكمية بالجرام</label><input id="qG" type="number" inputmode="decimal" value="'+f[6]+'" data-on="qtyCalc" data-i="'+idx+'">'+
+    '<div class="pill-row" style="margin-top:8px">'+[50,100,150,200,250,300].map(function(g){return '<button class="pill" data-act="qset" data-g="'+g+'">'+g+'جم</button>'}).join('')+'</div>'+
+    '<div class="card" id="qRes" style="margin-top:12px">'+qtyPreview(f,f[6])+'</div>'+
+    '<button class="btn primary wide" style="margin-top:12px" data-act="confirmFood" data-i="'+idx+'" data-meal="'+meal+'">أضف للسجل</button>');
+  QIDX=idx;
+}
+function qtyPreview(f,g){var m=foodMacros(f,g);
+  return '<div class="stats">'+statBox(m.cal,'سعرة')+statBox(m.p+'جم','بروتين')+statBox(m.c+'جم','كارب')+'</div><div class="tiny muted" style="margin-top:6px">دهون '+m.f+' جم · لـ '+g+' جرام</div>'}
+
+/* ---- coach ---- */
+function sendCoach(q){
+  q=String(q||'').trim(); if(!q)return;
+  S.chat.push({r:'me',t:q}); save(); render();
+  var box=$('#chatBox'); if(box)box.scrollTop=box.scrollHeight;
+  var inp=$('#coachIn'); if(inp)inp.value='';
+  (async function(){
+    var a=null;
+    if((S.settings&&S.settings.key||'').trim()) a=await cloudAnswer(q);
+    if(!a) a=coachAnswer(q);
+    S.chat.push({r:'bot',t:a}); save(); render();
+    var b2=$('#chatBox'); if(b2)b2.scrollTop=b2.scrollHeight;
+  })();
+}
+
+/* ---- photo analysis ---- */
+var AN=[];
+function photoSheet(mode){
+  sheet('<div class="between"><b>'+(mode==='meal'?'حلل وجبة بصورة':'اقرأ ملصق التغذية')+'</b><button class="btn icon dark" data-act="closeSheet">'+I.x+'</button></div>'+
+    '<div class="small muted" style="margin:6px 0 10px">'+(mode==='meal'
+      ?'صوّر الطبق، والتطبيق يعرّف المكونات ويقدّر السعرات — وانت تعدّل الكميات قبل الحفظ.'
+      :'صوّر الملصق (Nutrition Facts) والتطبيق يقرأ الأرقام ويحوّلها لبيانات قابلة للتسجيل.')+'</div>'+
+    '<input id="phIn" type="file" accept="image/*" data-on="photoPick" data-mode="'+mode+'" style="padding:10px">'+
+    '<div id="phPrev" style="margin-top:10px"></div><div id="phOut"></div>');
+}
+async function photoPicked(inp){
+  var mode=inp.dataset.mode, file=inp.files&&inp.files[0]; if(!file)return;
+  var url=URL.createObjectURL(file);
+  $('#phPrev').innerHTML='<img src="'+url+'" style="width:100%;border-radius:14px;display:block">';
+  var out=$('#phOut');
+  out.innerHTML='<div class="card" style="margin-top:10px"><span class="spin"></span> '+(mode==='meal'?'بحدد المكونات…':'بقرا الأرقام…')+'</div>';
+  try{
+    if(mode==='meal') await analyzeMeal(file,url,out);
+    else await readLabel(file,out);
+  }catch(e){ out.innerHTML='<div class="card" style="margin-top:10px;border-color:rgba(255,107,107,.4)"><b class="small" style="color:var(--red)">مش قادر أكمل التحليل</b><div class="tiny muted">'+esc(e.message||e)+'<br>جرّب صورة تانية، أو ضيف الأكل يدوي من البحث.</div></div>'; }
+}
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('فشل تحميل أداة التحليل'))};document.head.appendChild(s)})}
+async function getMN(){
+  if(window.__mn)return window.__mn;
+  if(!window.tf) await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js');
+  if(!window.mobilenet) await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js');
+  window.__mn=await window.mobilenet.load({version:2,alpha:0.75});
+  return window.__mn;
+}
+async function analyzeMeal(file,url,out){
+  var img=new Image(); img.src=url; await new Promise(function(r){img.onload=r;img.onerror=r});
+  var mn=await getMN();
+  var preds=await mn.classify(img,6);
+  AN=[];
+  preds.forEach(function(p){
+    var raw=p.className.split(',')[0].trim();
+    var keys=Object.keys(VISION_MAP);
+    var key=keys.find(function(k){return k.toLowerCase()===raw.toLowerCase()})||
+            keys.find(function(k){return raw.toLowerCase().indexOf(k.toLowerCase())>=0||k.toLowerCase().indexOf(raw.toLowerCase())>=0});
+    if(!key)return;
+    var t=VISION_MAP[key];
+    var f=FOODS.find(function(x){return x[0]===t[0]}); if(!f)return;
+    if(AN.some(function(a){return a.name===f[0]}))return;
+    AN.push({name:f[0],food:f,grams:t[1],conf:Math.round((p.probability||0)*100)});
+  });
+  if(!AN.length){
+    out.innerHTML='<div class="card" style="margin-top:10px"><b class="small">مش متأكد من الأكل في الصورة</b>'+
+      '<div class="tiny muted" style="margin-top:4px">أقرب تخمين: '+esc(preds.slice(0,3).map(function(p){return p.className.split(',')[0]}).join(' / '))+'</div>'+
+      '<button class="btn ghost wide" style="margin-top:10px" data-act="closeSheet">اختار الأكل من البحث</button></div>';
+    return;
+  }
+  renderAN(out);
+}
+function renderAN(out){
+  out=out||$('#phOut');
+  var tot={cal:0,p:0,c:0,f:0};
+  AN.forEach(function(a){var m=foodMacros(a.food,a.grams);tot.cal+=m.cal;tot.p+=m.p;tot.c+=m.c;tot.f+=m.f});
+  out.innerHTML='<div class="card" style="margin-top:10px"><div class="between"><b class="small">المكونات المتوقعة</b><span class="badge ok">'+num(tot.cal)+' سعرة</span></div>'+
+    AN.map(function(a,i){var m=foodMacros(a.food,a.grams);
+      return '<div class="li" style="margin-top:8px"><div class="grow"><b class="small">'+esc(a.name)+'</b>'+
+        '<div class="tiny muted">ب'+m.p+' ك'+m.c+' د'+m.f+' · ثقة '+a.conf+'%</div></div>'+
+        '<input type="number" value="'+a.grams+'" style="width:74px;padding:7px;text-align:center" data-on="anG" data-i="'+i+'"><span class="tiny muted">جم</span></div>'}).join('')+
+    '<div class="stats" style="margin-top:10px">'+statBox(num(tot.cal),'سعرة')+statBox(dec(tot.p)+'جم','بروتين')+statBox(dec(tot.c)+'جم','كارب')+'</div>'+
+    '<label class="fl">تضيف على أي وجبة؟</label><select id="anMeal">'+MEALS.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>'}).join('')+'</select>'+
+    '<button class="btn primary wide" style="margin-top:12px" data-act="addAnalyzed">أضف للسجل</button>'+
+    '<div class="tiny muted" style="margin-top:6px">التقدير تقريبي — عدّل الجرامات لو مش دقيق.</div></div>';
+}
+function addAnalyzed(){
+  var meal=($('#anMeal')||{}).value||'lunch';
+  if(!AN.length){toast('مفيش مكونات');return}
+  S.log[FDATE]=S.log[FDATE]||[];
+  AN.forEach(function(a){var m=foodMacros(a.food,a.grams);
+    S.log[FDATE].push({id:uid(),name:a.name,grams:a.grams,cal:m.cal,p:m.p,c:m.c,f:m.f,meal:meal})});
+  save(); closeSheet(); AN=[]; toast('اتضافت الوجبة'); render();
+}
+async function readLabel(file,out){
+  if(!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  var worker=await window.Tesseract.createWorker('eng');
+  var res=await worker.recognize(file);
+  await worker.terminate();
+  var text=(res&&res.data&&res.data.text)||'';
+  var v=parseLabel(text);
+  out.innerHTML='<div class="card" style="margin-top:10px"><b class="small">الأرقام اللي قريتها</b>'+
+    '<div class="grid2" style="margin-top:8px">'+fld('labName','اسم المنتج','منتج جديد')+fld('labSrv','حجم الحصة (جم)',v.srv,1)+'</div>'+
+    '<div class="grid2">'+fld('labCal','سعرات الحصة',v.cal,1)+fld('labP','بروتين (جم)',v.p,1)+'</div>'+
+    '<div class="grid2">'+fld('labC','كارب (جم)',v.c,1)+fld('labF','دهون (جم)',v.f,1)+'</div>'+
+    '<label class="fl">تضيف على أي وجبة؟</label><select id="labMeal">'+MEALS.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>'}).join('')+'</select>'+
+    '<button class="btn primary wide" style="margin-top:12px" data-act="saveLabel">أضف للسجل</button>'+
+    '<details style="margin-top:10px"><summary class="tiny muted">النص اللي اتقرأ من الصورة</summary><div class="tiny muted" style="white-space:pre-wrap;max-height:150px;overflow:auto;margin-top:6px">'+esc(text.slice(0,900))+'</div></details>'+
+    '<div class="tiny muted" style="margin-top:6px">لو رقم غلط، عدّله بإيدك قبل الحفظ.</div></div>';
+}
+function fld(id,label,val,isNum){return '<div><label class="fl">'+label+'</label><input id="'+id+'" '+(isNum?'type="number" inputmode="decimal"':'')+' value="'+esc(val)+'"></div>'}
+function parseLabel(t){
+  var s=t.replace(/\s+/g,' ');
+  function g(re){var m=s.match(re);return m?parseFloat(String(m[1]).replace(',','.')):0}
+  var cal=g(/calories[^0-9]{0,15}([\d.,]+)/i)||g(/energy[^0-9]{0,25}([\d.,]+)/i)||g(/([\d.,]+)\s*kcal/i);
+  var p=g(/protein[^0-9]{0,15}([\d.,]+)/i);
+  var f=g(/(?:total\s*)?fat[^0-9]{0,15}([\d.,]+)/i);
+  var c=g(/(?:total\s*)?carbohydrate[s]?[^0-9]{0,15}([\d.,]+)/i);
+  var srv=g(/serving\s*size[^0-9]{0,25}([\d.,]+)\s*g/i)||g(/([\d.,]+)\s*g\b/i)||100;
+  return {cal:cal,p:p,c:c,f:f,srv:srv||100};
+}
+
+/* ---- inputs ---- */
+var ON={
+  setVal:function(t){var ex=t.dataset.ex,i=+t.dataset.i,f=t.dataset.f;var sets=activeSets(ex);if(!sets)return;
+    sets[i][f]=t.value===''?0:Number(t.value);save();},
+  prof:function(t){var f=t.dataset.f,v=t.value;if(['age','height','weight','act'].indexOf(f)>=0)v=Number(v);
+    S.profile[f]=v;save();if(t.tagName==='SELECT')render();},
+  calcSearch:function(t){var r=$('#calcRes');var res=findFood(t.value);
+    r.innerHTML=res.length?res.map(function(o){var f=o.f,i=o.i;return '<div class="li tap" data-act="calcPick" data-i="'+i+'"><div class="grow"><b class="small">'+esc(f[0])+'</b><div class="tiny muted">'+f[2]+' سعرة / 100جم</div></div><span class="badge mut">'+f[6]+'جم '+esc(f[7])+'</span></div>'}).join(''):'<div class="small muted">مفيش نتايج</div>';},
+  altPick:function(t){var id=t.value;var it=(S.log[FDATE]||[]).find(function(i){return i.id===id});var r=$('#altRes');
+    if(!it){r.innerHTML='';return}
+    var alts=FOODS.filter(function(f){var m=foodMacros(f,it.grams);return Math.abs(m.cal-it.cal)<=90&&m.p>=it.p*0.6&&f[0]!==it.name}).slice(0,4);
+    r.innerHTML=alts.length?('<div class="tiny muted" style="margin-bottom:6px">بدائل قريبة من '+esc(it.name)+' ('+num(it.cal)+' سعرة):</div>'+
+      alts.map(function(f){var m=foodMacros(f,it.grams);return '<div class="li" style="margin-top:6px"><div class="grow"><b class="small">'+esc(f[0])+'</b><div class="tiny muted">'+m.cal+' سعرة · ب'+m.p+' ك'+m.c+' د'+m.f+' (نفس الوزن)</div></div></div>'}).join('')):'<div class="small muted">مفيش بديل قريب</div>';},
+  coachKey:function(t){if(t.key==='Enter'){sendCoach(t.value)}},
+  foodSearch:function(t){var q=t.value.trim(),meal=t.dataset.meal,all=FOODS.concat(S.custom||[]);
+    var list=q?all.map(function(f,i){return {f:f,i:i}}).filter(function(o){return o.f[0].indexOf(q)>=0||o.f[1].toLowerCase().indexOf(q.toLowerCase())>=0}).slice(0,25):all.map(function(f,i){return {f:f,i:i}}).slice(0,25);
+    $('#fList').innerHTML=list.length?list.map(function(o){return foodRow(o.f,o.i,meal)}).join(''):'<div class="small muted" style="padding:10px">مفيش نتايج — جرّب اسم تاني</div>';},
+  qtyCalc:function(t){var f=FOODS.concat(S.custom||[])[+t.dataset.i];var g=Number(t.value)||0;$('#qRes').innerHTML=qtyPreview(f,g)},
+  anG:function(t){var i=+t.dataset.i;if(!AN[i])return;AN[i].grams=Number(t.value)||0;renderAN()},
+  exSearch:function(t){var q=t.value.trim();var list=q?EXERCISES.filter(function(e){return e.ar.indexOf(q)>=0||e.en.toLowerCase().indexOf(q.toLowerCase())>=0}):EXERCISES;
+    var wid=$('#pickerW')?$('#pickerW').value:null;
+    $('#exList').innerHTML=list.length?list.map(function(e){return exRow(e,wid)}).join(''):'<div class="small muted" style="padding:10px">مفيش نتايج</div>'},
+  photoPick:function(t){photoPicked(t)},
+  aiKey:function(t){S.settings=S.settings||{};S.settings.key=t.value.trim();save()}
+};
+Object.assign(ACT,{
+  exGroup:function(d){ var g=d.g;
+    var list=g==='الكل'?EXERCISES:EXERCISES.filter(function(e){return e.grp===g});
+    var wid=$('#pickerW')?$('#pickerW').value:null;
+    $('#exList').innerHTML=list.map(function(e){return exRow(e,wid)}).join('');
+    $$('.pill').forEach(function(p){p.classList.toggle('on',p.dataset.g===g)}); },
+  pickFood:function(d){ qtySheet(+d.i,d.meal) },
+  qset:function(d){ var g=+d.g; var inp=$('#qG'); if(inp){inp.value=g; var f=FOODS.concat(S.custom||[])[QIDX]; $('#qRes').innerHTML=qtyPreview(f,g);} },
+  confirmFood:function(d){ var all=FOODS.concat(S.custom||[]); var f=all[+d.i]; var g=Number(($('#qG')||{}).value)||f[6];
+    var m=foodMacros(f,g);
+    S.log[FDATE]=S.log[FDATE]||[];
+    S.log[FDATE].push({id:uid(),name:f[0],grams:g,cal:m.cal,p:m.p,c:m.c,f:m.f,meal:d.meal});
+    save(); closeSheet(); toast('اتضاف: '+f[0]); render(); },
+  calcPick:function(d){ var f=FOODS[+d.i]; var r=$('#calcRes');
+    r.innerHTML='<div class="card" style="margin-top:4px"><b class="small">'+esc(f[0])+'</b>'+
+      '<label class="fl">الكمية بالجرام</label><input id="cg" type="number" value="'+f[6]+'" data-on="calcG" data-i="'+d.i+'">'+
+      '<div id="cRes" style="margin-top:10px">'+qtyPreview(f,f[6])+'</div></div>'; },
+  calcG:function(t){ var f=FOODS[+t.dataset.i]; $('#cRes').innerHTML=qtyPreview(f,Number(t.value)||0) },
+  saveLabel:function(){ var nm=($('#labName')||{}).value||'منتج'; var srv=Number(($('#labSrv')||{}).value)||100;
+    var cal=Number(($('#labCal')||{}).value)||0,p=Number(($('#labP')||{}).value)||0,c=Number(($('#labC')||{}).value)||0,f=Number(($('#labF')||{}).value)||0;
+    var meal=($('#labMeal')||{}).value||'lunch';
+    var k=100/srv;
+    S.custom=S.custom||[];
+    S.custom.push([nm,nm.toLowerCase(),Math.round(cal*k),+(p*k).toFixed(1),+(c*k).toFixed(1),+(f*k).toFixed(1),Math.round(srv),'حصة','منتجات']);
+    S.log[FDATE]=S.log[FDATE]||[];
+    S.log[FDATE].push({id:uid(),name:nm,grams:Math.round(srv),cal:Math.round(cal),p:+p.toFixed(1),c:+c.toFixed(1),f:+f.toFixed(1),meal:meal});
+    save(); closeSheet(); toast('اتضاف المنتج'); render(); }
+});
+
+/* ---- wiring ---- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b)return;
+  var fn=ACT[b.dataset.act]; if(fn){e.preventDefault();fn(b.dataset,b)}
+});
+document.addEventListener('input',function(e){var t=e.target;var h=t.dataset&&t.dataset.on;if(h&&ON[h])ON[h](t,e)});
+document.addEventListener('change',function(e){var t=e.target;var h=t.dataset&&t.dataset.on;if(h&&ON[h]&&['photoPick','altPick'].indexOf(h)>=0)ON[h](t,e)});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='coachIn'){sendCoach(e.target.value)}});
+
+/* ---- boot ---- */
+paintChrome();
+if(!location.hash)location.hash='#/train';
+render();
+</script>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+</script>
+</body>
+</html>
