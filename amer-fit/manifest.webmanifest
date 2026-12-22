@@ -1,0 +1,15 @@
+{
+  "name": "Amer Fit — Amer Karim",
+  "short_name": "Amer Fit",
+  "description": "تمرين وتغذية — Amer Karim",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05100a",
+  "theme_color": "#05100a",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

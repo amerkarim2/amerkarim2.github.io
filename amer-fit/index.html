@@ -3,165 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06120c">
-<title>Amer Fit — تمرين وتغذية | Eng Amer Karim</title>
+<meta name="theme-color" content="#0a1622">
+<title>Amer Fit — تمرين وتغذية | Amer Karim</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05100a; --bg2:#081811; --card:#0d2016; --card2:#12291c; --line:#1b3a29;
-  --acc:#25e06a; --acc2:#9df7bd; --acc-d:#0f8f43; --txt:#e9f7ee; --muted:#8aa99a;
-  --warn:#ffb84d; --red:#ff6b6b; --blue:#5ac8fa; --r:18px;
+  --navy:#0a1622; --navy2:#0f2032; --navy3:#16293d;
+  --gold:#d6a45c; --gold2:#eccb93; --gold-d:#a97b34;
+  --cream:#f7f1e5; --cream2:#efe7d7; --cream3:#e6dcc8;
+  --ink:#17222d; --ink2:#5f6771; --ink3:#8b8a80;
+  --line:rgba(23,34,45,.13); --gline:rgba(214,164,92,.22);
+  /* aliases used across the app */
+  --acc:var(--gold); --acc2:var(--gold2); --muted:var(--ink2);
+  --card:var(--cream); --card2:var(--cream2); --txt:var(--ink); --r:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   background:
-    radial-gradient(120% 60% at 100% 0%, rgba(37,224,106,.10), transparent 60%),
-    radial-gradient(90% 50% at 0% 10%, rgba(37,224,106,.06), transparent 60%),
-    var(--bg);
-  color:var(--txt); font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-size:15px; line-height:1.55; min-height:100vh;
+    radial-gradient(130% 70% at 100% -12%, rgba(214,164,92,.16), transparent 58%),
+    radial-gradient(90% 55% at -10% 8%, rgba(214,164,92,.07), transparent 60%),
+    var(--navy);
+  color:var(--cream); font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:15px; line-height:1.6; min-height:100vh;
 }
-.wrap{max-width:470px;margin:0 auto;padding:0 14px 96px;position:relative}
-a{color:var(--acc);text-decoration:none}
-/* header */
-header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);
-  background:linear-gradient(180deg,rgba(5,16,10,.95),rgba(5,16,10,.72));border-bottom:1px solid rgba(27,58,41,.7)}
-.top-in{max-width:470px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(150deg,rgba(37,224,106,.22),rgba(37,224,106,.05));border:1px solid rgba(37,224,106,.35);color:var(--acc)}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 104px;position:relative}
+a{color:var(--gold2);text-decoration:none}
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);
+  background:linear-gradient(180deg,rgba(10,22,34,.97),rgba(10,22,34,.78));border-bottom:1px solid var(--gline)}
+.top-in{max-width:480px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:11px}
+.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(150deg,rgba(214,164,92,.26),rgba(214,164,92,.06));border:1px solid rgba(214,164,92,.4);color:var(--gold2)}
 .brand{display:flex;flex-direction:column;line-height:1.15}
-.brand b{font-size:17px;letter-spacing:.2px}
-.brand span{font-size:11px;color:var(--muted);letter-spacing:.4px}
+.brand b{font-family:'Amiri',serif;font-size:20px;letter-spacing:.2px;color:var(--cream)}
+.brand span{font-size:11.5px;color:#93a5b6;letter-spacing:.6px}
 .spacer{flex:1}
-.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 10px;border-radius:999px;
-  background:rgba(37,224,106,.1);border:1px solid rgba(37,224,106,.28);color:var(--acc2)}
-/* cards */
-.card{background:linear-gradient(160deg,#0f2418,#0a1a12);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.card+.card{margin-top:12px}
-.card.tap{cursor:pointer;transition:transform .12s ease,border-color .2s}
-.card.tap:active{transform:scale(.985)}
-h1{font-size:20px;margin:14px 2px 10px;font-weight:800}
-h2{font-size:15px;margin:0 0 8px;font-weight:700}
-h3{font-size:13px;margin:0 0 6px;font-weight:700;color:var(--muted)}
-.muted{color:var(--muted)}
-.small{font-size:12.5px}
-.tiny{font-size:11.5px}
-.row{display:flex;align-items:center;gap:10px}
-.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:6px 11px;border-radius:999px;
+  background:rgba(214,164,92,.12);border:1px solid rgba(214,164,92,.34);color:var(--gold2)}
+/* ---------- headings ---------- */
+h1{font-family:'Amiri',serif;font-size:27px;line-height:1.25;margin:22px 4px 12px;font-weight:700;color:var(--cream)}
+h2{font-size:15.5px;margin:0 0 10px;font-weight:700;color:var(--ink)}
+h3{font-size:12.5px;margin:0 0 6px;font-weight:700;color:var(--ink2);letter-spacing:.4px}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.tiny{font-size:11.5px;line-height:1.5}
+.row{display:flex;align-items:center;gap:11px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:11px}
 .grow{flex:1;min-width:0}
 .ellip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* icon tiles */
-.tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
-  background:rgba(37,224,106,.1);border:1px solid rgba(37,224,106,.22);color:var(--acc)}
-.tile.sm{width:34px;height:34px;border-radius:11px}
-.tile.mut{background:rgba(138,169,154,.09);border-color:rgba(138,169,154,.2);color:var(--muted)}
-/* buttons */
+/* ---------- cards ---------- */
+.card{background:linear-gradient(170deg,#fbf6ec,var(--cream));border:1px solid rgba(214,164,92,.28);
+  border-radius:var(--r);padding:18px;color:var(--ink);box-shadow:0 18px 40px -28px rgba(0,0,0,.9)}
+.card+.card{margin-top:14px}
+.card.tap{cursor:pointer;transition:transform .14s ease,box-shadow .25s}
+.card.tap:active{transform:scale(.988)}
+.photo{position:relative;border-radius:16px;overflow:hidden;background:var(--cream3);margin:-6px -6px 12px}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo .cap{position:absolute;inset:auto 0 0 0;padding:10px 12px;font-size:11.5px;color:#fff;
+  background:linear-gradient(0deg,rgba(10,22,34,.82),transparent)}
+.thumb{width:48px;height:48px;border-radius:13px;object-fit:cover;flex:0 0 auto;background:var(--cream3);border:1px solid var(--line)}
+.thumb.lg{width:100%;height:150px;border-radius:14px}
+/* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
-  padding:12px 16px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:transform .1s,filter .2s}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:linear-gradient(180deg,#2ef07a,#14b656);color:#04170c;box-shadow:0 8px 22px -12px rgba(37,224,106,.9)}
-.btn.ghost{background:rgba(37,224,106,.08);color:var(--acc2);border:1px solid rgba(37,224,106,.25)}
-.btn.dark{background:#132a1e;color:var(--txt);border:1px solid var(--line)}
+  padding:12px 17px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:transform .1s,filter .2s}
+.btn:active{transform:scale(.975)}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a0c;box-shadow:0 14px 30px -18px rgba(214,164,92,.95)}
+.btn.ghost{background:rgba(214,164,92,.1);color:var(--gold2);border:1px solid rgba(214,164,92,.4)}
+.btn.dark{background:var(--cream2);color:var(--ink);border:1px solid var(--line)}
+.btn.onnav{background:rgba(247,241,229,.06);color:var(--cream);border:1px solid rgba(214,164,92,.3)}
 .btn.wide{width:100%}
-.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
-.btn.icon{padding:9px;border-radius:12px}
-.btn[disabled]{opacity:.5;pointer-events:none}
-/* badges */
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px}
-.badge.ok{background:rgba(37,224,106,.16);color:#7cf3a9;border:1px solid rgba(37,224,106,.35)}
-.badge.mut{background:rgba(138,169,154,.1);color:var(--muted);border:1px solid rgba(138,169,154,.18)}
-.badge.warn{background:rgba(255,184,77,.12);color:var(--warn);border:1px solid rgba(255,184,77,.3)}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:rgba(18,41,28,.7);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.stat b{display:block;font-size:17px;color:var(--acc2)}
-.stat span{font-size:11px;color:var(--muted)}
-/* rings */
+.btn.sm{padding:9px 13px;font-size:13px;border-radius:12px}
+.btn.icon{padding:10px;border-radius:13px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+/* ---------- badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.badge.ok{background:rgba(214,164,92,.16);color:#8a5f22;border:1px solid rgba(214,164,92,.4)}
+.badge.mut{background:rgba(23,34,45,.06);color:var(--ink2);border:1px solid var(--line)}
+.badge.warn{background:rgba(214,164,92,.2);color:#7d5416;border:1px solid rgba(214,164,92,.45)}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--cream2);border:1px solid var(--line);border-radius:15px;padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:18px;color:#8a5f22;font-weight:800}
+.stat span{font-size:11px;color:var(--ink2)}
+/* ---------- rings ---------- */
 .rings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
 .ring{position:relative;display:grid;place-items:center}
 .ring svg{transform:rotate(-90deg)}
-.ring .val{position:absolute;font-size:12px;font-weight:800}
-.ring-lbl{font-size:11px;color:var(--muted);margin-top:2px}
-/* inputs */
-input,select,textarea{font-family:inherit;font-size:14.5px;color:var(--txt);background:#0a1c13;
-  border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{border-color:rgba(37,224,106,.6);box-shadow:0 0 0 3px rgba(37,224,106,.12)}
-label.fl{display:block;font-size:12px;color:var(--muted);margin:10px 2px 5px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-/* nav */
+.ring .val{position:absolute;font-size:12px;font-weight:800;color:var(--ink)}
+.ring-lbl{font-size:11px;color:var(--ink2);margin-top:2px}
+/* ---------- inputs ---------- */
+input,select,textarea{font-family:inherit;font-size:14.5px;color:var(--ink);background:#fffdf7;
+  border:1px solid rgba(23,34,45,.16);border-radius:13px;padding:11px 13px;width:100%;outline:none;
+  transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#9a9a90}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,164,92,.18)}
+label.fl{display:block;font-size:12px;color:var(--ink2);margin:11px 2px 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+/* ---------- nav ---------- */
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;backdrop-filter:blur(18px);
-  background:linear-gradient(180deg,rgba(6,18,12,.86),rgba(6,18,12,.98));border-top:1px solid var(--line);
-  padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.tabs-in{max-width:470px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;
-  color:var(--muted);font-size:10.5px;font-weight:700;cursor:pointer;border:0;background:none;font-family:inherit}
-.tab.on{color:var(--acc);background:rgba(37,224,106,.1)}
+  background:linear-gradient(180deg,rgba(10,22,34,.9),rgba(10,22,34,.99));border-top:1px solid var(--gline);
+  padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+.tabs-in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:13px;
+  color:#8fa2b4;font-size:10.5px;font-weight:700;cursor:pointer;border:0;background:none;font-family:inherit}
+.tab.on{color:var(--gold2);background:rgba(214,164,92,.12)}
 .tab svg{width:22px;height:22px}
-/* sheet */
-.backdrop{position:fixed;inset:0;background:rgba(2,8,5,.66);backdrop-filter:blur(3px);z-index:60;opacity:0;animation:fade .2s forwards}
+/* ---------- sheet ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(4,10,17,.72);backdrop-filter:blur(4px);z-index:60;opacity:0;animation:fade .2s forwards}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:92vh;overflow:auto;
-  background:linear-gradient(180deg,#0d2117,#081710);border:1px solid var(--line);border-bottom:0;
-  border-radius:22px 22px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom));
-  max-width:470px;margin:0 auto;animation:up .26s cubic-bezier(.2,.9,.2,1)}
-.sheet .handle{width:44px;height:4px;border-radius:9px;background:#234a34;margin:0 auto 12px}
-@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+  background:linear-gradient(180deg,#fbf6ec,var(--cream));color:var(--ink);border:1px solid rgba(214,164,92,.4);border-bottom:0;
+  border-radius:24px 24px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));
+  max-width:480px;margin:0 auto;animation:up .28s cubic-bezier(.2,.9,.2,1)}
+.sheet .handle{width:46px;height:4px;border-radius:9px;background:rgba(23,34,45,.18);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(34px);opacity:.5}to{transform:none;opacity:1}}
 @keyframes fade{to{opacity:1}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.view{animation:fadeUp .22s ease}
-/* list rows */
-.list{display:flex;flex-direction:column;gap:8px}
-.li{display:flex;align-items:center;gap:10px;background:rgba(18,41,28,.55);border:1px solid var(--line);
-  border-radius:14px;padding:10px 12px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view{animation:fadeUp .24s ease}
+/* ---------- lists ---------- */
+.list{display:flex;flex-direction:column;gap:9px}
+.li{display:flex;align-items:center;gap:11px;background:var(--cream2);border:1px solid var(--line);
+  border-radius:15px;padding:11px 13px}
 .li.tap{cursor:pointer}
-.li.tap:active{background:rgba(18,41,28,.9)}
-/* sets */
-.set{display:grid;grid-template-columns:34px 1fr 1fr 40px;gap:8px;align-items:center;margin-bottom:8px}
-.set .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#132a1e;
-  color:var(--muted);font-size:12.5px;font-weight:800}
-.set.done .n{background:rgba(37,224,106,.18);color:var(--acc)}
-.set.done input{border-color:rgba(37,224,106,.35)}
+.li.tap:active{background:var(--cream3)}
+/* ---------- sets ---------- */
+.set{display:grid;grid-template-columns:34px 1fr 1fr 42px;gap:9px;align-items:center;margin-bottom:9px}
+.set .n{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:var(--cream3);
+  color:var(--ink2);font-size:12.5px;font-weight:800}
+.set.done .n{background:rgba(214,164,92,.28);color:#7d5416}
+.set.done input{border-color:rgba(214,164,92,.6)}
 .set input{padding:9px 8px;text-align:center;font-weight:700}
-.chk{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#0a1c13;display:grid;place-items:center;cursor:pointer;color:#2b5741}
-.chk.on{background:linear-gradient(180deg,#2ef07a,#14b656);border-color:transparent;color:#04170c}
-/* meal */
-.meal-h{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px}
-.meal-h b{font-size:14px}
-/* chat */
-.chat{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
-.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-wrap}
-.msg.me{align-self:flex-start;background:linear-gradient(180deg,#2ef07a,#14b656);color:#04170c;border-bottom-right-radius:5px}
-.msg.bot{align-self:flex-end;background:#122a1d;border:1px solid var(--line);border-bottom-left-radius:5px}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chk{width:36px;height:36px;border-radius:11px;border:1px solid rgba(23,34,45,.2);background:#fffdf7;
+  display:grid;place-items:center;cursor:pointer;color:#c9c3b4}
+.chk.on{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;color:#241a0c}
+/* ---------- meals ---------- */
+.meal-h{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 9px;color:var(--cream)}
+.meal-h b{font-family:'Amiri',serif;font-size:17px}
+/* ---------- chat ---------- */
+.chat{display:flex;flex-direction:column;gap:11px;padding-bottom:6px}
+.msg{max-width:88%;padding:12px 15px;border-radius:18px;font-size:14px;white-space:pre-wrap;line-height:1.65}
+.msg.me{align-self:flex-start;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a0c;border-bottom-right-radius:6px}
+.msg.bot{align-self:flex-end;background:var(--cream);color:var(--ink);border:1px solid rgba(214,164,92,.3);border-bottom-left-radius:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chipbtn{white-space:nowrap;font-size:12.5px;padding:7px 11px;border-radius:999px;background:rgba(37,224,106,.08);
-  border:1px solid rgba(37,224,106,.25);color:var(--acc2);font-family:inherit;cursor:pointer}
-.composer{position:sticky;bottom:0;display:flex;gap:8px;padding:8px 0 4px;background:linear-gradient(180deg,transparent,var(--bg) 35%)}
-/* misc */
-.divider{height:1px;background:var(--line);margin:12px 0}
-.pill-row{display:flex;gap:6px;flex-wrap:wrap}
-.pill{font-size:12px;padding:6px 10px;border-radius:999px;background:#0d2217;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-family:inherit}
-.pill.on{background:rgba(37,224,106,.14);border-color:rgba(37,224,106,.4);color:var(--acc2)}
-video{width:100%;border-radius:14px;background:#000;display:block}
-.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(37,224,106,.25);border-top-color:var(--acc);animation:sp .7s linear infinite;display:inline-block}
+.chipbtn{white-space:nowrap;font-size:12.5px;padding:8px 12px;border-radius:999px;background:rgba(214,164,92,.1);
+  border:1px solid rgba(214,164,92,.32);color:var(--gold2);font-family:inherit;cursor:pointer}
+.composer{position:sticky;bottom:0;display:flex;gap:9px;padding:10px 0 4px;background:linear-gradient(180deg,transparent,var(--navy) 40%)}
+.composer input{background:rgba(247,241,229,.96)}
+/* ---------- misc ---------- */
+.divider{height:1px;background:var(--line);margin:14px 0}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font-size:12px;padding:7px 11px;border-radius:999px;background:var(--cream2);border:1px solid var(--line);
+  color:var(--ink2);cursor:pointer;font-family:inherit}
+.pill.on{background:rgba(214,164,92,.22);border-color:rgba(214,164,92,.6);color:#7d5416;font-weight:700}
+video{width:100%;border-radius:15px;background:#000;display:block}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(214,164,92,.3);border-top-color:var(--gold);animation:sp .7s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
-.hero{background:linear-gradient(150deg,rgba(37,224,106,.16),rgba(37,224,106,.03) 60%),#0c2015;
-  border:1px solid rgba(37,224,106,.25);border-radius:20px;padding:16px}
-.bar{height:7px;border-radius:9px;background:#122a1d;overflow:hidden}
-.bar>i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#14b656,#2ef07a);transition:width .4s}
+.hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(214,164,92,.3);
+  background:var(--cream);color:var(--ink);padding:0;box-shadow:0 22px 50px -32px rgba(0,0,0,.95)}
+.hero .hero-img{position:relative;height:150px;overflow:hidden}
+.hero .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .hero-img:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,22,34,.55),rgba(10,22,34,.05))}
+.hero .hero-body{padding:16px 18px 18px}
+.hero .kicker{font-size:11px;letter-spacing:1.2px;color:#8a5f22;font-weight:700}
+.hero h2{font-family:'Amiri',serif;font-size:23px;margin:4px 0 2px;color:var(--ink)}
+.bar{height:7px;border-radius:9px;background:var(--cream3);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold-d),var(--gold2));transition:width .4s}
 table.min{width:100%;border-collapse:collapse;font-size:13px}
-table.min td{padding:6px 2px;border-bottom:1px solid rgba(27,58,41,.6)}
+table.min td{padding:7px 2px;border-bottom:1px solid var(--line);color:var(--ink)}
 table.min td:last-child{text-align:left;font-weight:700}
+.tile{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;background:rgba(214,164,92,.16);border:1px solid rgba(214,164,92,.38);color:#8a5f22}
+.tile.sm{width:38px;height:38px;border-radius:12px}
+.tile.mut{background:rgba(23,34,45,.06);border-color:var(--line);color:var(--ink2)}
 .hide{display:none!important}
+.band{height:132px;border-radius:18px;overflow:hidden;position:relative;margin:6px 0 14px;border:1px solid var(--gline)}
+.band img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.band .cap{position:absolute;inset:auto 0 0 0;padding:12px 14px;font-size:12px;color:#fdf8ee;
+  background:linear-gradient(0deg,rgba(10,22,34,.9),transparent)}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <div class="logo" id="logoMark"></div>
-  <div class="brand"><b>Amer Fit</b><span>Eng Amer Karim</span></div>
+  <div class="brand"><b>Amer Fit</b><span>Amer Karim</span></div>
   <div class="spacer"></div>
   <div class="chip" id="streakChip"></div>
 </div></header>
@@ -387,6 +416,13 @@ const COACH=[
 {k:["ماكروز","macros","توزيع السعرات"],a:"توزيع عملي: بروتين 1.8–2.2 جم/كجم، دهون 20–30% من السعرات، والباقي كارب.\nمثال 75 كيلو على 2200 سعرة: بروتين 150 جم (600 سعرة) + دهون 65 جم (585) + كارب 250 جم (1000)."}
 ];
 const COACH_SUGGEST=["كم بروتين أحتاج؟","أعمل إيه عشان أخس؟","إيه أحسن تقسيم تمرين؟","الكرياتين إزاي أستخدمه؟","الوزن واقف ليه؟","إيه الفرق بين التضخيم والتنشيف؟"];
+const FOODIMG={"كشري":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/500px-Egyptian_food_Koshary.jpg","أرز أبيض مطبوخ":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Half_a_cup_of_rice._Brown_rice_is_the_best_choice.JPG/500px-Half_a_cup_of_rice._Brown_rice_is_the_best_choice.JPG","أرز بالشعرية":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg/500px-20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg","أرز مقلي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Koh_Mak%2C_Thailand%2C_Fried_rice_with_seafood%2C_Thai_fried_rice.jpg/500px-Koh_Mak%2C_Thailand%2C_Fried_rice_with_seafood%2C_Thai_fried_rice.jpg","مكرونة مطبوخة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg/500px-%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg","مكرونة بالبشاميل":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Macaroni2.jpg/500px-Macaroni2.jpg","مكرونة بالجبنة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Original_Mac_n_Cheese_.jpg/500px-Original_Mac_n_Cheese_.jpg","عيش فينو":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Sesame_seed_hamburger_buns.jpg/500px-Sesame_seed_hamburger_buns.jpg","عيش سن":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Vegan_no-knead_whole_wheat_bread_loaf%2C_September_2010.jpg/500px-Vegan_no-knead_whole_wheat_bread_loaf%2C_September_2010.jpg","شوفان":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Oatmeal.jpg/500px-Oatmeal.jpg","كورن فليكس":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Kellogg%27s_Corn_Flakes%2C_with_milk.jpg/500px-Kellogg%27s_Corn_Flakes%2C_with_milk.jpg","برغل":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Bulgur.jpg/500px-Bulgur.jpg","فريكة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Freekeh_%28uncooked%29.jpg/500px-Freekeh_%28uncooked%29.jpg","بطاطس مسلوقة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/500px-Patates.jpg","بطاطس مقلية":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/French_Fries.JPG/500px-French_Fries.JPG","بطاطا حلوة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ipomoea_batatas_006.JPG/500px-Ipomoea_batatas_006.JPG","ذرة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/VegCorn.jpg/500px-VegCorn.jpg","بطاطس بوريه":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Sous_vide_mashed_potatoes.jpg/500px-Sous_vide_mashed_potatoes.jpg","صدور فراخ مشوية":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Chickens_in_market.jpg/500px-Chickens_in_market.jpg","ورك فراخ مشوي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Chickens_in_market.jpg/500px-Chickens_in_market.jpg","فراخ بانيه":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Breitenlesau_Krug_Br%C3%A4u_Schnitzel.JPG/500px-Breitenlesau_Krug_Br%C3%A4u_Schnitzel.JPG","لحمة بقري مشوية":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Steak_with_shitaki_mushrooms.jpg/500px-Steak_with_shitaki_mushrooms.jpg","لحمة مفرومة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Hackfleisch-1.jpg/500px-Hackfleisch-1.jpg","كبدة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pig%27s_liver_with_sauteed_onion.jpg/500px-Pig%27s_liver_with_sauteed_onion.jpg","لانشون":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/13-08-31-wien-redaktionstreffen-EuT-by-Bi-frie-168.jpg/500px-13-08-31-wien-redaktionstreffen-EuT-by-Bi-frie-168.jpg","سجق":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Wurstplatte.jpg/500px-Wurstplatte.jpg","سمك بلطي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg/500px-Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg","سمك مشوي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Fish_stuffed_with_Thai_herbs.jpg/500px-Fish_stuffed_with_Thai_herbs.jpg","تونة في الماء":"https://upload.wikimedia.org/wikipedia/commons/2/21/Tuna_assortment.png","تونة بالزيت":"https://upload.wikimedia.org/wikipedia/commons/2/21/Tuna_assortment.png","جمبري":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Palaemon_serratus_Croazia.jpg/500px-Palaemon_serratus_Croazia.jpg","بيضة مسلوقة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Soft-boiled-egg.jpg/500px-Soft-boiled-egg.jpg","بيض مقلي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Fried_Egg_2.jpg/500px-Fried_Egg_2.jpg","بياض بيض":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Chicken_egg01_monovular.jpg/500px-Chicken_egg01_monovular.jpg","فول مدمس":"https://upload.wikimedia.org/wikipedia/commons/b/bf/Ful_medames_%28arabic_meal%29.jpg","طعمية":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Falafels_2.jpg/500px-Falafels_2.jpg","بصارة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Bissara_Moroccan_split_pea_and_fava_bean_soup.jpg/500px-Bissara_Moroccan_split_pea_and_fava_bean_soup.jpg","لوبيا":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Black-eyed_peas_close_up.jpg/500px-Black-eyed_peas_close_up.jpg","عدس":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/3_types_of_lentil.jpg/500px-3_types_of_lentil.jpg","حمص":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chickpea_BNC.jpg/500px-Chickpea_BNC.jpg","لبن كامل":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glass_of_Milk_%2833657535532%29.jpg/500px-Glass_of_Milk_%2833657535532%29.jpg","لبن خالي الدسم":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glass_of_Milk_%2833657535532%29.jpg/500px-Glass_of_Milk_%2833657535532%29.jpg","زبادي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Joghurt.jpg/500px-Joghurt.jpg","زبادي يوناني":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Labneh01.jpg/500px-Labneh01.jpg","جبنة قريش":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Cottagecheese200px.jpg/500px-Cottagecheese200px.jpg","جبنة بيضاء":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Feta_Cheese.jpg/500px-Feta_Cheese.jpg","جبنة موتزاريلا":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Mozzarella_di_bufala3.jpg/500px-Mozzarella_di_bufala3.jpg","قشطة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/01_Mmm..._Apple_Crisp_with_Whipped_Cream.jpg/500px-01_Mmm..._Apple_Crisp_with_Whipped_Cream.jpg","زبدة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%C5%A0v%C3%A9dsk%C3%BD_kol%C3%A1%C4%8D_naruby_904_%28cropped%29.JPG/500px-%C5%A0v%C3%A9dsk%C3%BD_kol%C3%A1%C4%8D_naruby_904_%28cropped%29.JPG","جبنة كريمي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Philly_cream_cheese.jpg/500px-Philly_cream_cheese.jpg","زيت زيتون":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Oliven_V1.jpg/500px-Oliven_V1.jpg","زيت نباتي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Olive_oil_from_Oneglia.jpg/500px-Olive_oil_from_Oneglia.jpg","طحينة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Tahina.JPG/500px-Tahina.JPG","زبدة فول سوداني":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/2020-03-24_20_57_22_An_open_jar_of_Skippy_Creamy_Peanut_Butter_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg/500px-2020-03-24_20_57_22_An_open_jar_of_Skippy_Creamy_Peanut_Butter_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg","لوز":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg/500px-Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg","كاجو":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Cashew_apples.jpg/500px-Cashew_apples.jpg","بندق":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Hazelnuts_%28Corylus_avellana%29_-_whole_with_kernels_%28cropped2%29.jpg/500px-Hazelnuts_%28Corylus_avellana%29_-_whole_with_kernels_%28cropped2%29.jpg","فول سوداني":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg/500px-Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg","جوز":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Walnuts_-_whole_and_open_with_halved_kernel.jpg/500px-Walnuts_-_whole_and_open_with_halved_kernel.jpg","بذور شيا":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Seed_of_chia_%28Salvia_hispanica%29Salvia_hispanica_group.jpg/500px-Seed_of_chia_%28Salvia_hispanica%29Salvia_hispanica_group.jpg","بذور كتان":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_16%29_BHL303594.jpg/500px-K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_16%29_BHL303594.jpg","خيار":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/500px-ARS_cucumber.jpg","طماطم":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/500px-Tomato_je.jpg","خس":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Iceberg_lettuce_in_SB.jpg/500px-Iceberg_lettuce_in_SB.jpg","جرجير":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Eruca_vesicaria_BM010755249.jpg/500px-Eruca_vesicaria_BM010755249.jpg","بصل":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/500px-Mixed_onions.jpg","بامية":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hong_Kong_Okra_Aug_25_2012.JPG/500px-Hong_Kong_Okra_Aug_25_2012.JPG","ملوخية":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Molokheya_Egypt%2C_2012.JPG/500px-Molokheya_Egypt%2C_2012.JPG","سبانخ":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Spinacia_oleracea_Spinazie_bloeiend.jpg/500px-Spinacia_oleracea_Spinazie_bloeiend.jpg","كوسة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/CSA-Striped-Zucchini.jpg/500px-CSA-Striped-Zucchini.jpg","باذنجان":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Solanum_melongena_24_08_2012_%281%29.JPG/500px-Solanum_melongena_24_08_2012_%281%29.JPG","فلفل أخضر":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Green-Yellow-Red-Pepper-2009.jpg/500px-Green-Yellow-Red-Pepper-2009.jpg","جزر":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/500px-Vegetable-Carrot-Bundle-wStalks.jpg","بروكلي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/500px-Broccoli_and_cross_section_edit.jpg","قرنبيط":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Chou-fleur_02.jpg/500px-Chou-fleur_02.jpg","فطر":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Edible_fungi_in_basket_2009_G1_%28cropped%29.jpg/500px-Edible_fungi_in_basket_2009_G1_%28cropped%29.jpg","بازلاء":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Doperwt_rijserwt_peulen_Pisum_sativum.jpg/500px-Doperwt_rijserwt_peulen_Pisum_sativum.jpg","محشي كرنب":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/T%C3%B6lt%C3%B6tt_k%C3%A1poszta%2C_2.jpg/500px-T%C3%B6lt%C3%B6tt_k%C3%A1poszta%2C_2.jpg","محشي ورق عنب":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Speca_te_mbushura_me_mish.JPG/500px-Speca_te_mbushura_me_mish.JPG","سلطة خضراء":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Salad_platter.jpg/500px-Salad_platter.jpg","بابا غنوج":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Baba_Ganoush_05of05_%288735238183%29.jpg/500px-Baba_Ganoush_05of05_%288735238183%29.jpg","تفاح":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/500px-Pink_lady_and_cross_section.jpg","موز":"https://upload.wikimedia.org/wikipedia/commons/d/de/Bananavarieties.jpg","برتقال":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Oranges_-_whole-halved-segment.jpg/500px-Oranges_-_whole-halved-segment.jpg","يوسفي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Citrus_reticulata_April_2013_Nordbaden.JPG/500px-Citrus_reticulata_April_2013_Nordbaden.JPG","عنب":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Grapes%2C_Rostov-on-Don%2C_Russia.jpg/500px-Grapes%2C_Rostov-on-Don%2C_Russia.jpg","فراولة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/500px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg","بطيخ":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/500px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg","شمام":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Meloen_vrucht_met_bloem.jpg/500px-Meloen_vrucht_met_bloem.jpg","مانجو":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Mangos_-_single_and_halved.jpg/500px-Mangos_-_single_and_halved.jpg","جوافة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Guava_pink_fruit.jpg/500px-Guava_pink_fruit.jpg","تمر":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Dates005.jpg/500px-Dates005.jpg","رمان":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pomegranate_Juice_%282019%29.jpg/500px-Pomegranate_Juice_%282019%29.jpg","عصير برتقال":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Orangejuice.jpg/500px-Orangejuice.jpg","بيتزا":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/500px-Pizza-3007395.jpg","برجر":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/RedDot_Burger.jpg/500px-RedDot_Burger.jpg","شاورما فراخ":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Shawarma_2.jpg/500px-Shawarma_2.jpg","شاورما لحمة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Shawarma_2.jpg/500px-Shawarma_2.jpg","ساندوتش فلافل":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Falafels_2.jpg/500px-Falafels_2.jpg","كبدة إسكندراني":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pig%27s_liver_with_sauteed_onion.jpg/500px-Pig%27s_liver_with_sauteed_onion.jpg","فطير مشلتت":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Egyptian-food-16.jpg/500px-Egyptian-food-16.jpg","حواوشي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Egyptian_meatloaf.jpg/500px-Egyptian_meatloaf.jpg","كريب":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Crepes_dsc07085.jpg/500px-Crepes_dsc07085.jpg","شوربة عدس":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/EgFoodLentilSoup.jpg/500px-EgFoodLentilSoup.jpg","شوربة فراخ":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chicken_Noodle_Soup.jpg/500px-Chicken_Noodle_Soup.jpg","سلطة تونة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Tuna_fish_sandwiches_for_the_National_School_Lunch_Program_%281%29.jpg/500px-Tuna_fish_sandwiches_for_the_National_School_Lunch_Program_%281%29.jpg","بيض بالطماطم":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Shakshuka_by_Calliopejen1.jpg/500px-Shakshuka_by_Calliopejen1.jpg","شوكولاتة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Three_Bars_%281%29.jpg/500px-Three_Bars_%281%29.jpg","بسكويت":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bourbon_and_Custard_Cream.jpeg/500px-Bourbon_and_Custard_Cream.jpeg","كيك":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Pound_layer_cake.jpg/500px-Pound_layer_cake.jpg","آيس كريم":"https://upload.wikimedia.org/wikipedia/commons/f/f3/Vanilla_Ice_Cream_Cone_at_Camp_Manitoulin.jpg","حلاوة طحينية":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Orient_sweets_%28special_halva%29_Samarkand%2C_Siyab.jpg/500px-Orient_sweets_%28special_halva%29_Samarkand%2C_Siyab.jpg","بسبوسة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Basboosa.jpg/500px-Basboosa.jpg","مكسرات مشكلة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Mixed_nuts_small_white1.jpg/500px-Mixed_nuts_small_white1.jpg","فشار":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Popcorn_-_Studio_-_2011.jpg/500px-Popcorn_-_Studio_-_2011.jpg","عسل":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/500px-Runny_hunny.jpg","شاي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Longjing_tea_steeping_in_gaiwan.jpg/500px-Longjing_tea_steeping_in_gaiwan.jpg","قهوة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Latte_and_dark_coffee.jpg/500px-Latte_and_dark_coffee.jpg","نسكافيه باللبن":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Instant_coffee.jpg/500px-Instant_coffee.jpg","كولا":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Glass_of_Cola.jpg/500px-Glass_of_Cola.jpg","عصير مانجو":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Orange_juice_1.jpg/500px-Orange_juice_1.jpg","مياه":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Clean_water_for_a_village_in_West_Lombok_%2810686572086%29.jpg/500px-Clean_water_for_a_village_in_West_Lombok_%2810686572086%29.jpg","مشروب طاقة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Energy_Drink_Display.jpg/500px-Energy_Drink_Display.jpg","واي بروتين":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Whey_powder.jpg/500px-Whey_powder.jpg","كرياتين":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/CreatineStructure.png/500px-CreatineStructure.png","مالتودكستريز":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Maltodextrin.png/500px-Maltodextrin.png","بروتين بار":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Three_protein_bars.jpg/500px-Three_protein_bars.jpg","عيش بلدي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Baladi_bread.JPG/960px-Baladi_bread.JPG","توست أبيض":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Fresh_made_bread_05.jpg/500px-Fresh_made_bread_05.jpg","فاصوليا بيضاء":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Phaseolus_vulgaris_white_beans%2C_witte_boon.jpg/500px-Phaseolus_vulgaris_white_beans%2C_witte_boon.jpg","جبنة رومي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Flickr_-_Tour_d%27Afrique_-_ArabicCheese.jpg/500px-Flickr_-_Tour_d%27Afrique_-_ArabicCheese.jpg","جبنة شيدر":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Cheese_roll_at_The_Original_Tea_Hut_at_High_Beach%2C_Essex%2C_England.jpg/960px-Cheese_roll_at_The_Original_Tea_Hut_at_High_Beach%2C_Essex%2C_England.jpg","تين":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ficus_carica_L%2C_1771.jpg/500px-Ficus_carica_L%2C_1771.jpg","كنافة":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/K%C3%BCnefe.jpg/500px-K%C3%BCnefe.jpg","شيبسي":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Potato-Chips.jpg/500px-Potato-Chips.jpg","سكر":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Sucre_blanc_cassonade_complet_rapadura.jpg/500px-Sucre_blanc_cassonade_complet_rapadura.jpg"};
+const EXIMG={"12":"https://wger.de/media/exercise-images/12/4a42cc6f-648d-40cc-a72a-c49dd47e1667.webp","73":"https://wger.de/media/exercise-images/192/Bench-press-1.png","75":"https://wger.de/media/exercise-images/97/Dumbbell-bench-press-1.png","81":"https://wger.de/media/exercise-images/81/a751a438-ae2d-4751-8d61-cef0e9292174.png","83":"https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-1.png","91":"https://wger.de/media/exercise-images/74/Bicep-curls-1.png","92":"https://wger.de/media/exercise-images/81/Biceps-curl-1.png","95":"https://wger.de/media/exercise-images/129/Standing-biceps-curl-1.png","161":"https://wger.de/media/exercise-images/161/b9b1803e-2817-40bf-8ac7-e398ca86d8b4.png","184":"https://wger.de/media/exercise-images/184/1709c405-620a-4d07-9658-fade2b66a2df.jpeg","194":"https://wger.de/media/exercise-images/194/34600351-8b0b-4cb0-8daa-583537be15b0.png","206":"https://wger.de/media/exercise-images/113/Walking-lunges-1.png","238":"https://wger.de/media/exercise-images/238/2fc242d3-5bdd-4f97-99bd-678adb8c96fc.png","246":"https://wger.de/media/exercise-images/84/Lying-close-grip-triceps-press-to-chin-1.png","256":"https://wger.de/media/exercise-images/256/b7def5bc-2352-499b-b9e5-fff741003831.png","257":"https://wger.de/media/exercise-images/191/Front-squat-1-857x1024.png","272":"https://wger.de/media/exercise-images/86/Bicep-hammer-curl-1.png","275":"https://wger.de/media/exercise-images/138/Hammer-curls-with-rope-1.png","294":"https://wger.de/media/exercise-images/294/dadbda04-7720-4f0f-8dd6-2d6c919bf875.webp","348":"https://wger.de/media/exercise-images/148/lateral-dumbbell-raises-large-2.png","349":"https://wger.de/media/exercise-images/349/9d969203-9cb6-4d47-9c31-fef53bfe1de5.png","365":"https://wger.de/media/exercise-images/365/ee228556-1fc1-4c0b-8b85-839d24e2675e.webp","366":"https://wger.de/media/exercise-images/366/f6f9b3c7-0039-4e59-b764-571d290e72ec.webp","367":"https://wger.de/media/exercise-images/118/standing-leg-curls-large-1.png","371":"https://wger.de/media/exercise-images/371/d2136f96-3a43-4d4c-9944-1919c4ca1ce1.webp","375":"https://wger.de/media/exercise-images/130/Narrow-stance-hack-squats-1-1024x721.png","465":"https://wger.de/media/exercise-images/193/Preacher-curl-3-1.png","475":"https://wger.de/media/exercise-images/475/b0554016-16fd-4dbe-be47-a2a17d16ae0e.jpg","507":"https://wger.de/media/exercise-images/507/13d526ab-12fc-461e-828a-051dd7c13fb1.png","512":"https://wger.de/media/exercise-images/512/b938437e-ff00-4679-9036-acb41bb28bbd.png","537":"https://wger.de/media/exercise-images/16/Incline-press-1.png","538":"https://wger.de/media/exercise-images/41/Incline-bench-press-1.png","543":"https://wger.de/media/exercise-images/53/Shoulder-press-machine-2.png","566":"https://wger.de/media/exercise-images/119/seated-barbell-shoulder-press-large-1.png","567":"https://wger.de/media/exercise-images/123/dumbbell-shoulder-press-large-1.png","570":"https://wger.de/media/exercise-images/570/68b4a33f-40f1-4dda-b56c-a2e20ed13903.jpg","572":"https://wger.de/media/exercise-images/151/Dumbbell-shrugs-2.png","615":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Marine_Corps_officer_candidate_participate_in_physical_training.jpg/960px-Marine_Corps_officer_candidate_participate_in_physical_training.jpg","622":"https://wger.de/media/exercise-images/622/9a429bd0-afd3-4ad0-8043-e9beec901c81.jpeg","630":"https://wger.de/media/exercise-images/630/b0f0c7d8-5878-4d9e-b820-21acc013741d.webp","659":"https://wger.de/media/exercise-images/659/a60452f1-e2ea-43fe-baa6-c1a2208d060c.png","693":"https://wger.de/media/exercise-images/693/05c91bd2-7814-40b6-b2d1-51ae942b8321.png","909":"https://wger.de/media/exercise-images/909/159222d9-c1e4-46ae-89ee-6a2dfaab978d.png","1117":"https://wger.de/media/exercise-images/1117/2555c4c3-a84d-47db-b83b-cbf721f12e45.png","1138":"https://wger.de/media/exercise-images/1138/6c35fd79-ef35-4cf3-abf5-9c969457b8d4.PNG","1192":"https://wger.de/media/exercise-images/1192/651a4535-8210-4dbd-8f06-61d95fdd9963.png","1270":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Air_Mens_Memorial_St_Edward%27s_Leek.jpg/960px-Air_Mens_Memorial_St_Edward%27s_Leek.jpg","1414":"https://upload.wikimedia.org/wikipedia/commons/f/f4/Hack-squats-1.gif","1593":"https://wger.de/media/exercise-images/1593/9815fcd6-cf40-4ddd-9b38-2eac25973de1.gif","1694":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Illustrated_catalogue_of_cotton_machinery_built_by_Howard_and_Bullough_American_Machine_Company%2C_Ltd.%2C_Pawtucket%2C_R.I.%2C_U.S.A._-_opening%2C_picking%2C_carding%2C_drawing%2C_roving%2C_spinning%2C_twisting_and_%2814779678081%29.jpg/960px-thumbnail.jpg","1706":"https://wger.de/media/exercise-images/1706/0c5243cc-2539-4005-aee0-d3a8c5d3a32c.jfif","1725":"https://wger.de/media/exercise-images/1725/f0ebd44e-b8e1-400c-b598-ca371f3a07af.png","1726":"https://wger.de/media/exercise-images/1726/2e7e541b-5f55-405a-ae78-3e71b3f42db4.png","1731":"https://upload.wikimedia.org/wikipedia/commons/4/40/Cable-front-raises-1-30percent.png","1744":"https://wger.de/media/exercise-images/1744/cb9263c4-39fc-4261-8d30-a5d6d57841c1.jpg","1747":"https://wger.de/media/exercise-images/1747/af9647dd-04ec-4adf-9c07-4e33edb77277.jpg","1748":"https://wger.de/media/exercise-images/1748/923a3ff7-c269-49bd-9f03-697151a40f06.jpg","1900":"https://wger.de/media/exercise-images/1900/a8243245-8f8f-4e2b-93ca-694d416cb11d.png","1922":"https://wger.de/media/exercise-images/1922/eb750ee5-3220-4128-aef1-5e2f1ccff40a.webp"};
+const SEC={"gym":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Mann_mit_ausgepr%C3%A4gten_Muskeln_am_Arm.jpg/500px-Mann_mit_ausgepr%C3%A4gten_Muskeln_am_Arm.jpg","dumbbell":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fitness_dumbbell_marked_with_a_green_logo_resting_on_a_gym_rack.jpg/960px-Fitness_dumbbell_marked_with_a_green_logo_resting_on_a_gym_rack.jpg","barbell":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Man_lifting_a_heavy_barbell.jpg/500px-Man_lifting_a_heavy_barbell.jpg","healthy":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Average-per-capita-vegetable-intake-vs-minimum-recommended-guidelines.svg/500px-Average-per-capita-vegetable-intake-vs-minimum-recommended-guidelines.svg.png","gymwoman":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/USMC-Rich_Froning_Jr.jpg/500px-USMC-Rich_Froning_Jr.jpg","run":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/London_Marathon_24.04.2016_-_DSC04997_%2826015726153%29.jpg/500px-London_Marathon_24.04.2016_-_DSC04997_%2826015726153%29.jpg","tape":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Tape_Measure_25%27_Klein_Tools.jpg/500px-Tape_Measure_25%27_Klein_Tools.jpg","scale":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Balance_%C3%A0_tabac_1850.JPG/500px-Balance_%C3%A0_tabac_1850.JPG"};
+const GRPIMG={};
+function secImg(k){return SEC[k]||SEC.gym||''}
+function foodImg(name){return FOODIMG[name]||''}
+function exImg(id){return EXIMG[String(id)]||''}
 </script>
 <script>
 /* ================= Amer Fit — app ================= */
@@ -489,15 +525,17 @@ window.addEventListener('hashchange',render);
 /* ---------- shared bits ---------- */
 function ring(pct,color,size,sw){size=size||66;sw=sw||7;const r=(size-sw)/2,c=2*Math.PI*r;
   const off=c*(1-Math.min(1,Math.max(0,pct||0)));
-  return '<svg width="'+size+'" height="'+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="#12301f" stroke-width="'+sw+'" fill="none"/>'+
+  return '<svg width="'+size+'" height="'+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="rgba(23,34,45,.12)" stroke-width="'+sw+'" fill="none"/>'+
   '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="'+color+'" stroke-width="'+sw+'" fill="none" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" style="transition:stroke-dashoffset .6s ease"/></svg>';}
+function wImg(w){if(!w||!w.ex||!w.ex.length)return '';return exImg(w.ex[0].exId)||''}
+function mealImg(k){var m={breakfast:'شوفان',lunch:'كشري',dinner:'صدور فراخ مشوية',snack:'تفاح'};return foodImg(m[k]||'تفاح')||secImg('meal')}
 function statBox(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'}
 function sheet(html){closeSheet();const d=document.createElement('div');d.id='modalRoot';
   d.innerHTML='<div class="backdrop" data-act="closeSheet"></div><div class="sheet"><div class="handle"></div>'+html+'</div>';
   document.body.appendChild(d);}
 function closeSheet(){const m=$('#modalRoot');if(m)m.remove()}
 function toast(msg){const t=document.createElement('div');t.textContent=msg;
-  t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:90;background:#12301f;border:1px solid #2b6a45;color:#d9ffe8;padding:10px 16px;border-radius:12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+  t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:90;background:#f7f1e5;border:1px solid rgba(214,164,92,.5);color:#17222d;padding:11px 18px;border-radius:13px;font-size:13px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.55)';
   document.body.appendChild(t);setTimeout(()=>t.remove(),1900);}
 
 /* ================= VIEWS ================= */
@@ -505,17 +543,20 @@ function vTrain(){
   const week=weekSessions();
   const today=dkey();
   const next=[...S.workouts].sort((a,b)=>(a.last||'0').localeCompare(b.last||'0'))[0];
-  const activeBanner=S.active?('<div class="card tap" data-act="resume" style="border-color:rgba(255,184,77,.45);background:linear-gradient(160deg,#2a2110,#1a1509)">'+
-      '<div class="between"><div class="row"><div class="tile" style="background:rgba(255,184,77,.14);border-color:rgba(255,184,77,.3);color:var(--warn)">'+I.dumb+'</div>'+
+  const activeBanner=S.active?('<div class="card tap" data-act="resume" style="border-color:rgba(214,164,92,.55)">'+
+      '<div class="between"><div class="row"><div class="tile">'+I.dumb+'</div>'+
       '<div><b>فيه تمرين شغال</b><div class="small muted">'+esc(S.active.name)+' — اضغط تكمل</div></div></div><span class="badge warn">مكمل</span></div></div>'):'';
   return '<h1>تمرين النهاردة</h1>'+
   '<div class="hero">'+
-    '<div class="between"><div><div class="tiny muted">'+dLong(today)+'</div>'+
-    '<div style="font-size:19px;font-weight:800;margin:4px 0 2px">'+(next?esc(next.name):'ابدأ أول تمرين')+'</div>'+
-    '<div class="small muted">'+(next?(next.ex.length+' تمرين · '+next.ex.reduce((a,e)=>a+e.sets,0)+' سِت'):'ضيف تمرين من تحت')+'</div></div>'+
-    '<div style="text-align:center"><div style="position:relative;display:grid;place-items:center">'+ring(week.target?week.done/week.target:0,'#25e06a',70,8)+'<div style="position:absolute;font-weight:800;font-size:14px">'+week.done+'/'+week.target+'</div></div><div class="tiny muted" style="margin-top:4px">تمرين الأسبوع</div></div>'+
+    '<div class="hero-img"><img src="'+secImg('barbell')+'" alt=""></div>'+
+    '<div class="hero-body">'+
+      '<div class="between"><div><div class="kicker">'+dLong(today)+'</div>'+
+      '<h2>'+(next?esc(next.name):'ابدأ أول تمرين')+'</h2>'+
+      '<div class="small muted">'+(next?(next.ex.length+' تمرين · '+next.ex.reduce((a,e)=>a+e.sets,0)+' سِت'):'ضيف تمرين من تحت')+'</div></div>'+
+      '<div style="text-align:center"><div style="position:relative;display:grid;place-items:center">'+ring(week.target?week.done/week.target:0,'#a97b34',68,8)+'<div style="position:absolute;font-weight:800;font-size:14px;color:var(--ink)">'+week.done+'/'+week.target+'</div></div><div class="tiny muted" style="margin-top:4px">تمرين الأسبوع</div></div>'+
+      '</div>'+
+      '<div style="margin-top:14px">'+(next?'<button class="btn primary wide" data-act="start" data-id="'+next.id+'">'+I.play+' ابدأ التمرين</button>':'')+'</div>'+
     '</div>'+
-    '<div style="margin-top:12px">'+(next?'<button class="btn primary wide" data-act="start" data-id="'+next.id+'">'+I.play+' ابدأ التمرين</button>':'')+'</div>'+
   '</div>'+
   activeBanner+
   '<div class="stats" style="margin-top:12px">'+
@@ -526,11 +567,11 @@ function vTrain(){
     const done=w.last&&w.last===today;
     return '<div class="card tap" data-act="open" data-id="'+w.id+'">'+
       '<div class="between"><div class="row">'+
-        '<div class="tile">'+I.dumb+'</div>'+
+        (wImg(w)?'<img class="thumb" src="'+wImg(w)+'" alt="">':'<div class="tile">'+I.dumb+'</div>')+
         '<div class="grow"><div class="row" style="gap:6px"><b class="ellip">'+esc(w.name)+'</b>'+(done?'<span class="badge ok">'+I.check+' خلص النهاردة</span>':'')+'</div>'+
         '<div class="small muted">'+w.ex.length+' تمرين · '+w.ex.reduce((a,e)=>a+e.sets,0)+' سِت</div>'+
         '<div class="tiny muted">آخر مرة: '+ago(w.last)+'</div></div>'+
-      '</div><div style="color:#3f6b53">'+I.left+'</div></div></div>'}).join('')+
+      '</div><div style="color:#b0a893">'+I.left+'</div></div></div>'}).join('')+
   '</div>'+
   '<button class="btn ghost wide" style="margin-top:12px" data-act="newWorkout">'+I.plus+' ضيف تمرين جديد</button>';
 }
@@ -541,9 +582,10 @@ function weekSessions(){const now=new Date();const day=(now.getDay()+1)%7;const 
 function vWorkout(id){
   const w=S.workouts.find(x=>x.id===id); if(!w)return '<h1>التمرين مش موجود</h1>';
   const act=S.active&&S.active.workoutId===w.id?S.active:null;
-  return '<div class="row" style="margin:8px 0 12px"><button class="btn icon dark" data-act="go" data-to="train">'+I.left+'</button>'+
-    '<div class="grow"><div style="font-weight:800;font-size:17px">'+esc(w.name)+'</div><div class="tiny muted">'+w.ex.length+' تمرين · آخر مرة '+ago(w.last)+'</div></div>'+
-    '<button class="btn icon dark" data-act="delWorkout" data-id="'+w.id+'">'+I.trash+'</button></div>'+
+  return '<div class="row" style="margin:8px 0 12px"><button class="btn icon onnav" data-act="go" data-to="train">'+I.left+'</button>'+
+    '<div class="grow"><div style="font-family:Amiri,serif;font-weight:700;font-size:21px;color:var(--cream)">'+esc(w.name)+'</div><div class="tiny" style="color:#93a5b6">'+w.ex.length+' تمرين · آخر مرة '+ago(w.last)+'</div></div>'+
+    '<button class="btn icon onnav" data-act="delWorkout" data-id="'+w.id+'">'+I.trash+'</button></div>'+
+    '<div class="band"><img src="'+(wImg(w)||secImg('gym'))+'" alt=""><div class="cap">'+esc(w.name)+'</div></div>'+
     (act?'<div class="card" style="border-color:rgba(37,224,106,.35);margin-bottom:12px"><div class="between"><b>التمرين شغال</b><span class="badge ok">'+sessionSets(act)+' سِت خلصت</span></div><button class="btn primary wide" style="margin-top:10px" data-act="finish">إنهاء التمرين وحفظه</button></div>':'')+
     '<div class="list">'+w.ex.map(e=>{
       const ex=exOf(e.exId);
@@ -569,8 +611,9 @@ function vExercise(wid,exId){
     S.active.entries[exId]=Array.from({length:we.sets},function(){return {w:0,r:we.reps,done:false}});save()}
   const sets=(S.active&&S.active.entries[exId])||[];
   const prev=prevSets(exId);
-  return '<div class="row" style="margin:8px 0 12px"><button class="btn icon dark" data-act="open" data-id="'+wid+'">'+I.left+'</button>'+
-    '<div class="grow"><div style="font-weight:800;font-size:17px">'+esc(ex.ar)+'</div><div class="tiny muted">'+esc(ex.en)+' · '+esc(ex.grp)+'</div></div></div>'+
+  return '<div class="row" style="margin:8px 0 12px"><button class="btn icon onnav" data-act="open" data-id="'+wid+'">'+I.left+'</button>'+
+    '<div class="grow"><div style="font-family:Amiri,serif;font-weight:700;font-size:21px;color:var(--cream)">'+esc(ex.ar)+'</div><div class="tiny" style="color:#93a5b6">'+esc(ex.en)+' · '+esc(ex.grp)+'</div></div></div>'+
+    '<div class="band" style="height:165px"><img src="'+(exImg(exId)||secImg('gym'))+'" alt=""><div class="cap">'+esc(ex.ar)+' — '+esc(ex.grp)+'</div></div>'+
     (ex.v?'<button class="btn ghost wide" style="margin-bottom:12px" data-act="video" data-ex="'+exId+'">'+I.play+' شاهد طريقة التمرين (فيديو جوه التطبيق)</button>':'')+
     '<div class="card"><div class="between" style="margin-bottom:10px"><b>السِتات</b><span class="tiny muted">'+(prev?'آخر مرة: '+prev:'أول مرة')+'</span></div>'+
       '<div class="set" style="color:var(--muted);font-size:11.5px"><div class="n">#</div><div style="text-align:center">الوزن (كجم)</div><div style="text-align:center">تكرارات</div><div></div></div>'+
@@ -600,16 +643,16 @@ function vFood(){
   const items=dayLog(FDATE), t=totals(items), P=S.profile;
   const wtr=(S.water&&S.water[FDATE])||0;
   const rem=P.cal-t.cal;
-  return '<div class="between" style="margin:10px 0 8px"><button class="btn icon dark" data-act="fday" data-d="-1">'+I.left+'</button>'+
-    '<div style="text-align:center"><div style="font-weight:800">'+dLong(FDATE)+'</div><div class="tiny muted">'+(FDATE===dkey()?'النهاردة':'سجل')+'</div></div>'+
-    '<button class="btn icon dark" data-act="fday" data-d="1"'+(FDATE>=dkey()?' disabled':'')+'>'+I.left.replace('<path d="M15 5l-7 7 7 7"/>','<path d="M9 5l7 7-7 7"/>')+'</button></div>'+
+  return '<div class="between" style="margin:10px 0 8px"><button class="btn icon onnav" data-act="fday" data-d="-1">'+I.left+'</button>'+
+    '<div style="text-align:center"><div style="font-family:Amiri,serif;font-weight:700;font-size:19px">'+dLong(FDATE)+'</div><div class="tiny" style="color:#93a5b6">'+(FDATE===dkey()?'النهاردة':'سجل')+'</div></div>'+
+    '<button class="btn icon onnav" data-act="fday" data-d="1"'+(FDATE>=dkey()?' disabled':'')+'>'+I.left.replace('<path d="M15 5l-7 7 7 7"/>','<path d="M9 5l7 7-7 7"/>')+'</button></div>'+
   '<div class="card">'+
     '<div class="between"><div><div class="tiny muted">سعرات النهاردة</div><div style="font-size:26px;font-weight:800;line-height:1.2">'+num(t.cal)+'<span class="small muted" style="font-weight:500"> / '+num(P.cal)+'</span></div>'+
     '<div class="small '+(rem>=0?'muted':'')+'" style="color:'+(rem>=0?'var(--acc2)':'var(--red)')+'">'+(rem>=0?'فاضل '+num(rem)+' سعرة':'زيادة '+num(-rem)+' سعرة')+'</div></div>'+
-    '<div style="position:relative;display:grid;place-items:center">'+ring(t.cal/P.cal,'#25e06a',78,9)+'<div style="position:absolute;font-weight:800;font-size:13px">'+Math.round(Math.min(100,t.cal/P.cal*100))+'%</div></div></div>'+
+    '<div style="position:relative;display:grid;place-items:center">'+ring(t.cal/P.cal,'#a97b34',78,9)+'<div style="position:absolute;font-weight:800;font-size:13px">'+Math.round(Math.min(100,t.cal/P.cal*100))+'%</div></div></div>'+
     '<div class="rings" style="margin-top:12px">'+
-      macro('بروتين',t.p,P.p,'#25e06a')+macro('كارب',t.c,P.c,'#5ac8fa')+macro('دهون',t.f,P.f,'#ffb84d')+
-      '<div><div style="position:relative;display:grid;place-items:center">'+ring(t.cal?(t.p*4+t.c*4+t.f*9)/Math.max(1,t.cal):0,'#9df7bd',58,6)+'<div style="position:absolute;font-size:10px;font-weight:800">'+num(t.cal)+'</div></div><div class="ring-lbl">سعرات</div></div>'+
+      macro('بروتين',t.p,P.p,'#a97b34')+macro('كارب',t.c,P.c,'#4b6a86')+macro('دهون',t.f,P.f,'#b5733f')+
+      '<div><div style="position:relative;display:grid;place-items:center">'+ring(t.cal?(t.p*4+t.c*4+t.f*9)/Math.max(1,t.cal):0,'#c9a367',58,6)+'<div style="position:absolute;font-size:10px;font-weight:800">'+num(t.cal)+'</div></div><div class="ring-lbl">سعرات</div></div>'+
     '</div>'+
   '</div>'+
   '<div class="grid2" style="margin-top:12px">'+
@@ -618,8 +661,8 @@ function vFood(){
   '</div>'+
   MEALS.map(([k,label,emo])=>{
     const mi=items.filter(i=>i.meal===k), mt=totals(mi);
-    return '<div class="meal-h"><b>'+emo+' '+label+'</b><span class="tiny muted">'+num(mt.cal)+' سعرة</span></div>'+
-      '<div class="list">'+mi.map(i=>'<div class="li"><div class="grow"><b class="small">'+esc(i.name)+'</b>'+
+    return '<div class="meal-h"><div class="row" style="gap:9px"><img class="thumb" style="width:36px;height:36px;border-radius:11px" src="'+mealImg(k)+'" alt=""><b>'+label+'</b></div><span class="tiny" style="color:#93a5b6">'+num(mt.cal)+' سعرة</span></div>'+
+      '<div class="list">'+mi.map(i=>'<div class="li">'+(foodImg(i.name)?'<img class="thumb" style="width:40px;height:40px" src="'+foodImg(i.name)+'" alt="">':'')+'<div class="grow"><b class="small">'+esc(i.name)+'</b>'+
         '<div class="tiny muted">'+i.grams+' جم · ب'+dec(i.p)+' ك'+dec(i.c)+' د'+dec(i.f)+'</div></div>'+
         '<span class="small" style="font-weight:700">'+num(i.cal)+'</span>'+
         '<button class="btn icon dark" data-act="delFood" data-id="'+i.id+'">'+I.x+'</button></div>').join('')+
@@ -668,7 +711,8 @@ function findFood(q){q=String(q||'').trim().toLowerCase();if(!q)return [];
 function vCoach(){
   const msgs=S.chat.slice(-40);
   return '<h1>المدرب</h1>'+
-  '<div class="card" style="padding:12px"><div class="row"><div class="tile sm">'+I.bot+'</div><div class="grow"><b class="small">مدرب Amer Fit</b><div class="tiny muted">بيفهم بياناتك: سعراتك، تمرينك، وزنك</div></div></div></div>'+
+  '<div class="band"><img src="'+secImg('coach')+'" alt=""><div class="cap">مدرب Amer Fit</div></div>'+
+  '<div class="card" style="padding:14px"><div class="row"><div class="tile sm">'+I.bot+'</div><div class="grow"><b class="small">مدرب Amer Fit</b><div class="tiny muted">بيفهم بياناتك: سعراتك، تمرينك، وزنك</div></div></div></div>'+
   '<div class="chat" id="chatBox" style="margin-top:12px;min-height:200px">'+
     (msgs.length?msgs.map(m=>'<div class="msg '+(m.r==='me'?'me':'bot')+'">'+esc(m.t)+'</div>').join(''):'<div class="msg bot">أهلاً 👋 أنا مدربك. اسألني عن التمرين أو التغذية، أو قولي «إيه تمرين النهاردة؟»</div>')+
   '</div>'+
@@ -715,11 +759,12 @@ function vProgress(){
   });
   const bestArr=Object.entries(best).sort((a,b)=>b[1].v-a[1].v).slice(0,8);
   return '<h1>تقدمي</h1>'+
+  '<div class="band"><img src="'+secImg('progress')+'" alt=""><div class="cap">رحلتك مع الأرقام</div></div>'+
   '<div class="stats">'+statBox(num(S.sessions.length),'تمرين')+statBox(num(S.sessions.reduce((a,s)=>a+s.volume,0)),'كيلو إجمالي')+statBox(streak()+'','ستريك أيام')+'</div>'+
   '<div class="card" style="margin-top:12px"><div class="between"><h2 style="margin:0">حجم التمرين أسبوعيًا</h2><span class="tiny muted">كجم</span></div>'+
     (weeks.length?'<div class="row" style="align-items:flex-end;gap:8px;height:120px;margin-top:12px">'+weeks.map(w=>{
       const h=Math.max(6,byWeek[w]/max*100);
-      return '<div style="flex:1;text-align:center"><div style="height:'+h+'px;background:linear-gradient(180deg,#2ef07a,#0f8f43);border-radius:8px 8px 4px 4px"></div><div class="tiny muted" style="margin-top:4px">'+dLabel(w).replace('النهاردة','هذا').slice(0,7)+'</div></div>'}).join('')+'</div>':'<div class="small muted" style="margin-top:8px">لسه مفيش تمارين مسجلة.</div>')+
+      return '<div style="flex:1;text-align:center"><div style="height:'+h+'px;background:linear-gradient(180deg,var(--gold2),var(--gold-d));border-radius:8px 8px 4px 4px"></div><div class="tiny muted" style="margin-top:4px">'+dLabel(w).replace('النهاردة','هذا').slice(0,7)+'</div></div>'}).join('')+'</div>':'<div class="small muted" style="margin-top:8px">لسه مفيش تمارين مسجلة.</div>')+
   '</div>'+
   '<div class="card"><div class="between"><h2 style="margin:0">الوزن</h2><span class="tiny muted">'+(ws.length?dLabel(ws[ws.length-1].date):'')+'</span></div>'+
     '<div class="row" style="gap:8px;margin-top:10px"><input id="wIn" type="number" inputmode="decimal" placeholder="الوزن بالكجم"><button class="btn ghost sm" data-act="logWeight">سجّل</button></div>'+
@@ -730,7 +775,7 @@ function vProgress(){
     '<div class="grid2"><button class="btn dark sm" data-act="export">تصدير البيانات</button><button class="btn dark sm" data-act="import">استيراد</button></div>'+
     '<div class="divider"></div><div class="tiny muted">مفتاح ذكاء اصطناعي اختياري (Groq) — لو حبيت المدرب يجاوب على أي سؤال مش موجود في مكتبته.</div>'+
     '<input id="aiKey" style="margin-top:6px" placeholder="gsk_..." value="'+esc((S.settings&&S.settings.key)||'')+'" data-on="aiKey">'+
-    '<div class="divider"></div><div class="tiny muted">تطبيق Amer Fit — Eng Amer Karim. فيديوهات التمارين من wger.de بترخيص CC BY-SA.</div>'+
+    '<div class="divider"></div><div class="tiny muted">تطبيق Amer Fit — Amer Karim. فيديوهات التمارين من wger.de بترخيص CC BY-SA.</div>'+
     '<button class="btn dark sm" style="margin-top:10px;color:var(--red)" data-act="reset">مسح كل البيانات</button>'+
   '</div>';
 }
@@ -828,7 +873,7 @@ function pickExerciseSheet(wid){
     '<button class="btn primary wide" style="margin-top:12px" data-act="donePick">خلصت</button>');
 }
 function exRow(e,wid){ var has=(S.workouts.find(w=>w.id===wid)||{ex:[]}).ex.some(x=>x.exId===e.id);
-  return '<div class="li"><div class="grow"><b class="small">'+esc(e.ar)+'</b><div class="tiny muted">'+esc(e.en)+' · '+esc(e.grp)+(e.v?' · فيديو':'')+'</div></div>'+
+  return '<div class="li">'+(exImg(e.id)?'<img class="thumb" style="width:42px;height:42px" src="'+exImg(e.id)+'" alt="">':'')+'<div class="grow"><b class="small">'+esc(e.ar)+'</b><div class="tiny muted">'+esc(e.en)+' · '+esc(e.grp)+(e.v?' · فيديو':'')+'</div></div>'+
     (has?'<span class="badge ok">'+I.check+'</span>':'<button class="btn ghost sm" data-act="pickEx" data-w="'+wid+'" data-ex="'+e.id+'">'+I.plus+'</button>')+'</div>';}
 
 /* ---- food search ---- */
@@ -840,7 +885,7 @@ function foodSearchSheet(meal){
 }
 function mealName(k){var m=MEALS.find(x=>x[0]===k);return m?m[1]:'وجبة'}
 function foodRow(f,i,meal){
-  return '<div class="li tap" data-act="pickFood" data-i="'+i+'" data-meal="'+meal+'"><div class="grow"><b class="small">'+esc(f[0])+'</b>'+
+  return '<div class="li tap" data-act="pickFood" data-i="'+i+'" data-meal="'+meal+'">'+(foodImg(f[0])?'<img class="thumb" style="width:42px;height:42px" src="'+foodImg(f[0])+'" alt="">':'')+'<div class="grow"><b class="small">'+esc(f[0])+'</b>'+
     '<div class="tiny muted">'+f[2]+' سعرة / 100جم · ب'+f[3]+' ك'+f[4]+' د'+f[5]+'</div></div>'+
     '<span class="badge mut">'+f[6]+'جم '+esc(f[7])+'</span></div>';}
 var QIDX=null;
