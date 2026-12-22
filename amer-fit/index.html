@@ -924,7 +924,7 @@ function photoSheet(mode){
     '<div class="small muted" style="margin:6px 0 10px">'+(mode==='meal'
       ?'صوّر الطبق، والتطبيق يعرّف المكونات ويقدّر السعرات — وانت تعدّل الكميات قبل الحفظ.'
       :'صوّر الملصق (Nutrition Facts) والتطبيق يقرأ الأرقام ويحوّلها لبيانات قابلة للتسجيل.')+'</div>'+
-    '<input id="phIn" type="file" accept="image/*" data-on="photoPick" data-mode="'+mode+'" style="padding:10px">'+
+    '<input id="phIn" type="file" accept="image/*" data-on="photoPick" data-mode="'+mode+'" style="padding:9px;font-size:12.5px;background:#fffdf7">'+
     '<div id="phPrev" style="margin-top:10px"></div><div id="phOut"></div>');
 }
 async function photoPicked(inp){
@@ -949,7 +949,7 @@ async function getMN(){
 async function analyzeMeal(file,url,out){
   var img=new Image(); img.src=url; await new Promise(function(r){img.onload=r;img.onerror=r});
   var mn=await getMN();
-  var preds=await mn.classify(img,6);
+  var preds=await mn.classify(img,20);
   AN=[];
   preds.forEach(function(p){
     var raw=p.className.split(',')[0].trim();
@@ -963,9 +963,12 @@ async function analyzeMeal(file,url,out){
     AN.push({name:f[0],food:f,grams:t[1],conf:Math.round((p.probability||0)*100)});
   });
   if(!AN.length){
-    out.innerHTML='<div class="card" style="margin-top:10px"><b class="small">مش متأكد من الأكل في الصورة</b>'+
-      '<div class="tiny muted" style="margin-top:4px">أقرب تخمين: '+esc(preds.slice(0,3).map(function(p){return p.className.split(',')[0]}).join(' / '))+'</div>'+
-      '<button class="btn ghost wide" style="margin-top:10px" data-act="closeSheet">اختار الأكل من البحث</button></div>';
+    var quick=['كشري','فول مدمس','صدور فراخ مشوية','أرز أبيض مطبوخ','بيتزا','طعمية','مكرونة مطبوخة','سلطة خضراء'];
+    out.innerHTML='<div class="card" style="margin-top:10px"><b class="small">الصورة مش واضحة للأكل التلقائي</b>'+
+      '<div class="tiny muted" style="margin-top:4px">الموديل شاف: '+esc(preds.slice(0,3).map(function(p){return p.className.split(',')[0]}).join(' / '))+'</div>'+
+      '<div class="tiny muted" style="margin-top:8px">اختار الأكل بسرعة:</div>'+
+      '<div class="pill-row" style="margin-top:6px">'+quick.map(function(n){return '<button class="pill" data-act="quickFood" data-n="'+n+'">'+n+'</button>'}).join('')+'</div>'+
+      '<button class="btn ghost wide" style="margin-top:10px" data-act="closeSheet">بحث كامل عن الأكل</button></div>';
     return;
   }
   renderAN(out);
@@ -1006,18 +1009,36 @@ async function readLabel(file,out){
     '<label class="fl">تضيف على أي وجبة؟</label><select id="labMeal">'+MEALS.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>'}).join('')+'</select>'+
     '<button class="btn primary wide" style="margin-top:12px" data-act="saveLabel">أضف للسجل</button>'+
     '<details style="margin-top:10px"><summary class="tiny muted">النص اللي اتقرأ من الصورة</summary><div class="tiny muted" style="white-space:pre-wrap;max-height:150px;overflow:auto;margin-top:6px">'+esc(text.slice(0,900))+'</div></details>'+
+    (v.warn?'<div class="tiny" style="margin-top:6px;color:#8a5f22">'+esc(v.warn)+'</div>':'')+
     '<div class="tiny muted" style="margin-top:6px">لو رقم غلط، عدّله بإيدك قبل الحفظ.</div></div>';
 }
 function fld(id,label,val,isNum){return '<div><label class="fl">'+label+'</label><input id="'+id+'" '+(isNum?'type="number" inputmode="decimal"':'')+' value="'+esc(val)+'"></div>'}
 function parseLabel(t){
-  var s=t.replace(/\s+/g,' ');
-  function g(re){var m=s.match(re);return m?parseFloat(String(m[1]).replace(',','.')):0}
-  var cal=g(/calories[^0-9]{0,15}([\d.,]+)/i)||g(/energy[^0-9]{0,25}([\d.,]+)/i)||g(/([\d.,]+)\s*kcal/i);
-  var p=g(/protein[^0-9]{0,15}([\d.,]+)/i);
-  var f=g(/(?:total\s*)?fat[^0-9]{0,15}([\d.,]+)/i);
-  var c=g(/(?:total\s*)?carbohydrate[s]?[^0-9]{0,15}([\d.,]+)/i);
-  var srv=g(/serving\s*size[^0-9]{0,25}([\d.,]+)\s*g/i)||g(/([\d.,]+)\s*g\b/i)||100;
-  return {cal:cal,p:p,c:c,f:f,srv:srv||100};
+  var lines=String(t).split(/\n+/).map(function(l){return l.replace(/\s+/g,' ').trim()}).filter(Boolean);
+  function num(v){return parseFloat(String(v).replace(',','.'))||0}
+  function pick(re){for(var i=0;i<lines.length;i++){var m=lines[i].match(re);if(m)return num(m[1])}return 0}
+  // serving size: prefer the grams in brackets, else the last "Ng" on that line
+  var srv=0;
+  for(var i=0;i<lines.length;i++){
+    if(/serving\s*size/i.test(lines[i])){
+      var par=lines[i].match(/\(([\d.,]+)\s*g/i);
+      if(par)srv=num(par[1]);
+      if(!srv){var gs=lines[i].match(/([\d.,]+)\s*g\b/gi);if(gs&&gs.length){srv=num(gs[gs.length-1])}}
+      break;
+    }
+  }
+  var cal=pick(/calories[^0-9]{0,12}([\d.,]+)/i)||pick(/([\d.,]+)\s*kcal/i)||pick(/energy[^0-9]{0,12}([\d.,]+)/i);
+  var p=pick(/protein[^0-9]{0,12}([\d.,]+)/i);
+  var f=pick(/(?:total\s*)?fat[^0-9]{0,12}([\d.,]+)/i);
+  var c=pick(/(?:total\s*)?carbohydrate[s]?[^0-9]{0,12}([\d.,]+)/i);
+  // sanity: macros cannot exceed the calories they would give
+  var warn='';
+  if(cal>0){
+    if(p*4>cal*1.1){p=Math.round(cal/4*10)/10;warn='عدّلت البروتين لأنه أكبر من السعرات.'}
+    if(f*9>cal*1.1){f=Math.round(cal/9*10)/10;warn=(warn?warn+' ':'')+'عدّلت الدهون لأنها أكبر من السعرات.'}
+    if(c*4>cal*1.1){c=Math.round(cal/4*10)/10;warn=(warn?warn+' ':'')+'عدّلت الكارب لأنه أكبر من السعرات.'}
+  }
+  return {cal:cal,p:p,c:c,f:f,srv:srv||100,warn:warn};
 }
 
 /* ---- inputs ---- */
@@ -1052,6 +1073,13 @@ Object.assign(ACT,{
     $('#exList').innerHTML=list.map(function(e){return exRow(e,wid)}).join('');
     $$('.pill').forEach(function(p){p.classList.toggle('on',p.dataset.g===g)}); },
   pickFood:function(d){ qtySheet(+d.i,d.meal) },
+  quickFood:function(d){ var all=FOODS.concat(S.custom||[]); var i=-1;
+    for(var k=0;k<all.length;k++){if(all[k][0]===d.n){i=k;break}}
+    if(i<0){toast('مش موجود');return}
+    var f=all[i],g=f[6],m=foodMacros(f,g);
+    S.log[FDATE]=S.log[FDATE]||[];
+    S.log[FDATE].push({id:uid(),name:f[0],grams:g,cal:m.cal,p:m.p,c:m.c,f:m.f,meal:'lunch'});
+    save(); closeSheet(); toast('اتضاف: '+f[0]); render(); },
   qset:function(d){ var g=+d.g; var inp=$('#qG'); if(inp){inp.value=g; var f=FOODS.concat(S.custom||[])[QIDX]; $('#qRes').innerHTML=qtyPreview(f,g);} },
   confirmFood:function(d){ var all=FOODS.concat(S.custom||[]); var f=all[+d.i]; var g=Number(($('#qG')||{}).value)||f[6];
     var m=foodMacros(f,g);
