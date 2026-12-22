@@ -1032,7 +1032,7 @@ function normalizeOcr(t){
   return String(t)
     .replace(/(\d)l(?=\d)/g,'$11')
     .replace(/\bl(?=\d)/g,'1')
-    .replace(/(\d)9(?=\s|$)/g,'$1g')
+    .replace(/(\d)9(?=[\s)\]]|$)/g,'$1g')
     .replace(/O(?=\d)/g,'0')
     .replace(/[|]/g,' ');
 }
@@ -1045,7 +1045,7 @@ function parseLabel(t){
   var srv=0;
   for(var i=0;i<lines.length;i++){
     if(/serving\s*size/i.test(lines[i])){
-      var par=lines[i].match(/\(([\d.,]+)\s*g/i);
+      var par=lines[i].match(/\(([\d.,]+)\s*[g9]?\)/i);
       if(par)srv=num(par[1]);
       if(!srv){var gs=lines[i].match(/([\d.,]+)\s*g\b/gi);if(gs&&gs.length){srv=num(gs[gs.length-1])}}
       break;
@@ -1053,6 +1053,8 @@ function parseLabel(t){
   }
   var cal=pick(/calories[^0-9]{0,12}([\d.,]+)/i)||pick(/([\d.,]+)\s*kcal/i)||pick(/energy[^0-9]{0,12}([\d.,]+)/i);
   var p=pick(/protein[^0-9]{0,12}([\d.,]+)/i);
+  var protAll=[]; for(var j=0;j<lines.length;j++){var mm=lines[j].match(/protein[^0-9]{0,12}([\d.,]+)/i); if(mm)protAll.push(num(mm[1]))}
+  if(protAll.length>1&&cal>0){var ok=protAll.filter(function(x){return x*4<=cal*1.05}); if(ok.length)p=ok[0]}
   var f=pick(/(?:total\s*)?fat[^0-9]{0,12}([\d.,]+)/i);
   var c=pick(/(?:total\s*)?carbohydrate[s]?[^0-9]{0,12}([\d.,]+)/i);
   // sanity: macros cannot exceed the calories they would give
