@@ -647,7 +647,7 @@ function vFood(){
     '<div style="text-align:center"><div style="font-family:Amiri,serif;font-weight:700;font-size:19px">'+dLong(FDATE)+'</div><div class="tiny" style="color:#93a5b6">'+(FDATE===dkey()?'النهاردة':'سجل')+'</div></div>'+
     '<button class="btn icon onnav" data-act="fday" data-d="1"'+(FDATE>=dkey()?' disabled':'')+'>'+I.left.replace('<path d="M15 5l-7 7 7 7"/>','<path d="M9 5l7 7-7 7"/>')+'</button></div>'+
   '<div class="card">'+
-    '<div class="between"><div><div class="tiny muted">سعرات النهاردة</div><div style="font-size:26px;font-weight:800;line-height:1.2">'+num(t.cal)+'<span class="small muted" style="font-weight:500"> / '+num(P.cal)+'</span></div>'+
+    '<div class="between"><div><div class="tiny muted">سعرات النهاردة</div><div dir="ltr" style="font-size:27px;font-weight:800;line-height:1.2;text-align:right">'+num(t.cal)+'<span class="small muted" style="font-weight:500"> / '+num(P.cal)+'</span></div>'+
     '<div class="small '+(rem>=0?'muted':'')+'" style="color:'+(rem>=0?'var(--acc2)':'var(--red)')+'">'+(rem>=0?'فاضل '+num(rem)+' سعرة':'زيادة '+num(-rem)+' سعرة')+'</div></div>'+
     '<div style="position:relative;display:grid;place-items:center">'+ring(t.cal/P.cal,'#a97b34',78,9)+'<div style="position:absolute;font-weight:800;font-size:13px">'+Math.round(Math.min(100,t.cal/P.cal*100))+'%</div></div></div>'+
     '<div class="rings" style="margin-top:12px">'+
@@ -711,7 +711,7 @@ function findFood(q){q=String(q||'').trim().toLowerCase();if(!q)return [];
 function vCoach(){
   const msgs=S.chat.slice(-40);
   return '<h1>المدرب</h1>'+
-  '<div class="band"><img src="'+secImg('coach')+'" alt=""><div class="cap">مدرب Amer Fit</div></div>'+
+  '<div class="band"><img src="'+secImg('gym')+'" alt=""><div class="cap">مدرب Amer Fit</div></div>'+
   '<div class="card" style="padding:14px"><div class="row"><div class="tile sm">'+I.bot+'</div><div class="grow"><b class="small">مدرب Amer Fit</b><div class="tiny muted">بيفهم بياناتك: سعراتك، تمرينك، وزنك</div></div></div></div>'+
   '<div class="chat" id="chatBox" style="margin-top:12px;min-height:200px">'+
     (msgs.length?msgs.map(m=>'<div class="msg '+(m.r==='me'?'me':'bot')+'">'+esc(m.t)+'</div>').join(''):'<div class="msg bot">أهلاً 👋 أنا مدربك. اسألني عن التمرين أو التغذية، أو قولي «إيه تمرين النهاردة؟»</div>')+
